@@ -16,7 +16,7 @@ export function setup({ reply = good, ask, now = () => new Date('2026-12-22T10:0
   const delivered = [];
   const asked = [];
   const deps = {
-    origin: ORIGIN, prompt: 'You are Concierge.', pages, ledger: new Ledger(store, now),
+    origin: ORIGIN, prompt: 'You are Concierge.', reviewPrompt: 'Read it again.', pages, ledger: new Ledger(store, now),
     sign: async (t) => createHmac('sha256', 'test').update(t).digest('base64'),
     allow: async () => true,
     deliver: async (m) => void delivered.push(m),

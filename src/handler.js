@@ -1,9 +1,8 @@
 // The server's logic, without anything specific to Cloudflare or to the model's SDK, so the
-// tests run it whole. deps: { ask, ledger, deliver, allow, sign, prompt, pages, origin }
-import { MODEL, MAX_TOKENS, MAX_QUESTIONS, MAX_QUESTION_CHARS, MAX_MESSAGE_CHARS, MAX_CONTACT_CHARS } from './config.js';
-import { buildRequest, parseReply } from './prompt.js';
-import { finalReply } from './check.js';
-import { costUsd, worstCaseUsd } from './cost.js';
+// tests run it whole. deps: { ask, ledger, deliver, allow, sign, prompt, reviewPrompt, pages, origin }
+import { MAX_QUESTIONS, MAX_QUESTION_CHARS, MAX_MESSAGE_CHARS, MAX_CONTACT_CHARS } from './config.js';
+import { buildRequest } from './prompt.js';
+import { answer, answerWorstCase } from './answer.js';
 
 const isText = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
 const MAX_ANSWER_CHARS = 8000;
@@ -57,22 +56,21 @@ export async function handle(request, deps) {
 async function chat(body, deps, reply) {
   const conversation = await readConversation(body?.turns, deps.sign);
   if (!conversation) return reply(400, { error: 'conversation' });
-  const req = buildRequest({ prompt: deps.prompt, pages: deps.pages, messages: conversation.messages });
-  const held = worstCaseUsd(MODEL, JSON.stringify(req.system).length + JSON.stringify(req.messages).length, MAX_TOKENS);
+  const held = answerWorstCase(buildRequest({ prompt: deps.prompt, pages: deps.pages, messages: conversation.messages }));
   const slot = await deps.ledger.reserve(held);
   if (!slot.ok) return reply(200, { closed: true });
 
-  let answer;
+  let result;
   try {
-    answer = await deps.ask(req);
+    result = await answer({ ...deps, messages: conversation.messages });
   } catch (e) {
-    // The service refused the call: nothing was spent. No answer at all: assume it was.
-    await deps.ledger.settle({ key: slot.key, held, spent: e?.status ? 0 : held });
+    // The service refused the call: only what came before it was spent. No reply at all: assume the worst.
+    await deps.ledger.settle({ key: slot.key, held, spent: e?.status ? e.spent : held });
     return reply(502, { error: 'model' });
   }
-  const final = finalReply(parseReply(answer), deps.pages, conversation.messages.filter((m) => m.role === 'user').map((m) => m.content).join('\n'));
+  const { final } = result;
   await deps.ledger.settle({
-    key: slot.key, held, spent: costUsd(MODEL, answer.usage),
+    key: slot.key, held, spent: result.usd,
     first: conversation.messages.length === 1, topic: final.topic, blocked: final.blocked.length > 0,
   });
   return reply(200, {

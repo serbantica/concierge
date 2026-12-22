@@ -78,12 +78,13 @@ flowchart LR
   N --> S[Small server: spend cap, rate limit]
   S --> M[Model]
   K[Public site pages] --> M
-  M --> G[Check before showing: prices, dates, promises, addresses]
+  M --> R[Second look: the model rereads its answer against the pages]
+  R --> G[Check before showing: prices, dates, promises, addresses]
   G --> V
   V -->|sees the text, presses Send| O[Message to the owner]
   S --> T[Count of topics, no text]
   classDef replaceable stroke-dasharray: 5 5
-  class S,M replaceable
+  class S,M,R replaceable
 ```
 
 | Component | Role | Replaceable | Current choice |
@@ -92,6 +93,7 @@ flowchart LR
 | Small server | Hides the key, applies the spend cap and the rate limit | yes | Cloudflare Workers, free plan (agreed 2026-12-22) |
 | Model | Answers from the given sources | yes | Haiku |
 | Sources | What it is allowed to know | no | The public site pages, about 82,000 characters, all sent with every question |
+| Second look | Compares each statement of the draft with the pages, removes what they do not support, and fixes what the script found | yes | The same model, in a second call |
 | Check before showing | Replaces an answer whose price, duration, deadline, promise or address is not in the pages it cites | no | Script |
 | Message | Reaches the owner only after Send | yes | An issue in a private GitHub repo, which GitHub also emails to the owner |
 
@@ -142,9 +144,10 @@ npm run knowledge  # rebuilds knowledge/knowledge.json from the public site
 
 | Path | What it holds |
 |---|---|
-| `prompts/` | The host's prompt and the judge's prompt |
+| `prompts/` | The host's prompt, the second look and the judge's prompt |
 | `knowledge/knowledge.json` | The public pages, as the model receives them |
 | `src/handler.js` | Every rule of the server, testable without Cloudflare |
+| `src/answer.js` | One answer, start to finish: draft, second look, script |
 | `src/check.js` | The check before an answer is shown |
 | `src/ledger.js` | Spend, counts and daily message limit; it accepts no text |
 | `questions/` | The three question sets, the planted bad answers, and under `used/` the sets already used to correct the chat |

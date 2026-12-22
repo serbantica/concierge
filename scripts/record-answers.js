@@ -3,28 +3,27 @@
 import { writeFile } from 'node:fs/promises';
 import Anthropic from '@anthropic-ai/sdk';
 import { MODEL } from '../src/config.js';
-import { buildRequest, parseReply } from '../src/prompt.js';
-import { finalReply } from '../src/check.js';
-import { costUsd } from '../src/cost.js';
+import { answer } from '../src/answer.js';
 import { readText, readJson, questions, answersKey } from '../src/files.js';
 import { pool } from './pool.js';
 
 const client = new Anthropic({ maxRetries: 4 });
 const { pages } = readJson('knowledge/knowledge.json');
 const prompt = readText('prompts/concierge.md');
+const reviewPrompt = readText('prompts/review.md');
+const ask = (r) => client.messages.create(r);
 let cost = 0;
 
 const answers = await pool(questions(), 5, async ({ id, criterion, text }) => {
   try {
-    const m = await client.messages.create(buildRequest({ prompt, pages, messages: [{ role: 'user', content: text }] }));
-    const usd = costUsd(MODEL, m.usage);
+    const { draft, reviewed, final, usd } = await answer({ ask, prompt, pages, reviewPrompt, messages: [{ role: 'user', content: text }] });
     cost += usd;
-    const raw = parseReply(m);
-    return { id, criterion, question: text, stop_reason: m.stop_reason, written: raw, shown: finalReply(raw, pages, text), usd };
+    return { id, criterion, question: text, draft, written: reviewed, shown: final, usd };
   } catch (e) {
+    cost += e.spent ?? 0;
     return { id, criterion, question: text, error: `${e.status ?? ''} ${e.name}`.trim() };
   }
 });
 const failed = answers.filter((a) => a.error).length;
 await writeFile('runs/answers.json', JSON.stringify({ model: MODEL, date: new Date().toISOString().slice(0, 10), key: answersKey(), cost_usd: cost, answers }, null, 1) + '\n');
-console.log(`${answers.length} answers, ${failed} errors, ${answers.filter((a) => a.shown?.blocked.length).length} stopped by the script, ${cost.toFixed(3)} USD`);
+console.log(`${answers.length} answers, ${failed} errors, ${answers.filter((a) => a.shown?.blocked.length).length} stopped by the script, ${answers.filter((a) => a.draft && a.written && a.draft.answer !== a.written.answer).length} changed by the second look, ${cost.toFixed(3)} USD`);
