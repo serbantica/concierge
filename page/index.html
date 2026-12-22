@@ -44,7 +44,7 @@ label{display:block;font-weight:600;font-size:.95rem;margin:.9rem 0 .3rem}
 </style>
 </head>
 <body>
-<nav class="back" aria-label="Site"><a href="https://serbantica.github.io/">← Home</a><a href="https://serbantica.github.io/cases/concierge/">The case behind this page</a></nav>
+<nav class="back" aria-label="Site"><a href="https://serbantica.github.io/">← Home</a><a href="https://github.com/serbantica/concierge">How this chat is built</a></nav>
 <main>
 <header class="host">
   <img src="https://serbantica.github.io/assets/aim-robot.png" alt="" width="64" height="79">
@@ -109,7 +109,7 @@ function close(text){$('ask').hidden=true;$('starters').hidden=true;$('status').
 async function ask(text){
   text=text.trim();if(!text)return;
   $('starters').hidden=true;$('status').textContent='';
-  bubble('q',text);const li=bubble('a wait','One moment…');busy(true);
+  bubble('q',text);const li=bubble('a wait','Reading the pages, then checking my answer. This can take ten to fifteen seconds…');busy(true);
   li.scrollIntoView({block:'nearest'});
   try{
     const res=await post('/chat',{turns:[...turns,{text}]});
