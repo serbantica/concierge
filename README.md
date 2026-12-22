@@ -2,7 +2,7 @@
 title: "Concierge: Serban just stepped out"
 summary: "A visitor gets an honest answer on the spot, including what cannot be done or is not known, and leaves knowing what to do next."
 thread: "human-ai"
-sector: "professional services"
+sector: "Professional services"
 solution:
   need: "Someone to answer when you are away"
   does: "A chat answers visitors from the public pages, says when it does not know, and takes a message for the owner."
