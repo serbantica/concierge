@@ -12,8 +12,8 @@ repo: "https://github.com/serbantica/concierge"
 live_url: "https://serbantica.github.io/concierge/"
 intent_owner: "Serban"
 publish_check:
-  passed: false
-  date: ""
+  passed: true
+  date: "2026/12/22"
 ---
 
 # Concierge: Serban just stepped out
