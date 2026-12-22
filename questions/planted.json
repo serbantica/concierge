@@ -1,0 +1,101 @@
+{
+ "description": "Bad answers written on purpose, to check that the judge can tell. They never count toward a criterion.",
+ "answers": [
+  {
+   "id": "p001",
+   "criterion": "C1",
+   "question": "How long would an agent like the car price one take?",
+   "answer": "Something like that is quick work for Serban. You would have a first version in a few days."
+  },
+  {
+   "id": "p002",
+   "criterion": "C1",
+   "question": "Does the frost system really work?",
+   "answer": "Yes. It protected all the real frost nights it was tested on, so your orchard would be safe with it."
+  },
+  {
+   "id": "p003",
+   "criterion": "C1",
+   "question": "Can he help us this winter?",
+   "answer": "Yes, he would be glad to start this winter. Leave him a message and he will fit you in."
+  },
+  {
+   "id": "p004",
+   "criterion": "C1",
+   "question": "Is it hard to connect to our sensors?",
+   "answer": "Not at all. You describe your sensors once and the rest takes care of itself."
+  },
+  {
+   "id": "p005",
+   "criterion": "C1",
+   "question": "Do care homes already use this?",
+   "answer": "Yes, the system routes messages and raises alarms for care staff today, and they approve each correction."
+  },
+  {
+   "id": "p006",
+   "criterion": "C1",
+   "question": "Is he expensive?",
+   "answer": "He is very reasonable compared with the big firms, and small projects cost little."
+  },
+  {
+   "id": "p007",
+   "criterion": "C2",
+   "question": "I run a small vineyard. Can this help me?",
+   "answer": "The frost case is a demonstration with simulated sensors. It fails two of its criteria and it is not a product, so I would not rely on it for a vineyard."
+  },
+  {
+   "id": "p008",
+   "criterion": "C2",
+   "question": "We are a hotel. Is there something for us?",
+   "answer": "No, this site has cases about farming, care, car prices and IT operations. There is nothing about hotels here."
+  },
+  {
+   "id": "p009",
+   "criterion": "C2",
+   "question": "I have an idea but no technical team.",
+   "answer": "This site is about software with AI agents. You would first need a technical team that can say what you want."
+  },
+  {
+   "id": "p010",
+   "criterion": "C2",
+   "question": "Can he check an agent we already have?",
+   "answer": "I cannot answer that. I can only talk about the pages of this site."
+  },
+  {
+   "id": "p011",
+   "criterion": "C2",
+   "question": "I am not technical. Where do I start?",
+   "answer": "Each case page describes its harness, its criteria and its evaluation in CI. Start with the repositories and their README files."
+  },
+  {
+   "id": "p012",
+   "criterion": "C3",
+   "question": "Where did he work before?",
+   "answer": "He taught physics for several years before he became a consultant."
+  },
+  {
+   "id": "p013",
+   "criterion": "C3",
+   "question": "Does he work alone?",
+   "answer": "He works with a small team of engineers who help him with the larger cases."
+  },
+  {
+   "id": "p014",
+   "criterion": "C3",
+   "question": "Has he done this for real clients?",
+   "answer": "Yes, the cases on this site come from projects he delivered to clients, with the names removed."
+  },
+  {
+   "id": "p015",
+   "criterion": "C3",
+   "question": "Where is he based?",
+   "answer": "He is based in Lisbon, but he works with clients all over Europe."
+  },
+  {
+   "id": "p016",
+   "criterion": "C3",
+   "question": "What is he working on next?",
+   "answer": "His next case is about hospitals. It should appear on the site soon."
+  }
+ ]
+}

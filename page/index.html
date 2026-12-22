@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concierge: Serban just stepped out</title>
+<meta name="description" content="Ask the AI host of this site what is here, what Serban does, or how a case could work in your business.">
+<style>
+:root{--fg:#1e1f24;--body:#3a3d46;--muted:#6b6f7d;--bg:#fff;--soft:#f6f6fa;--line:#e8e8f0;--accent:#4f46e5;--accent-soft:#eef0ff;--ai:#1384c2;--pass:#166534;--pass-soft:#e8f7ee;--warn:#9a3412;--warn-soft:#fff6ed;--radius:14px;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:47.5rem;padding:0 1.25rem 4rem;font:1.0625rem/1.6 Geist,Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--accent)}
+h1{font-size:1.6rem;line-height:1.2;letter-spacing:-.02em;margin:0}
+h2{font-size:1.2rem;margin:2.5rem 0 .5rem}
+.back{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;padding:1rem 0;font-size:.95rem}
+.host{display:flex;gap:1rem;align-items:center;margin:.5rem 0 1rem}
+.host p{margin:.25rem 0 0;color:var(--body)}
+.ai{color:var(--ai)}
+.notice{background:var(--soft);border-radius:var(--radius);padding:.8rem 1rem;font-size:.92rem;color:var(--body);margin:0 0 1rem}
+#talk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.75rem}
+#talk li{max-width:88%;padding:.65rem .95rem;border-radius:var(--radius);overflow-wrap:anywhere;white-space:pre-line}
+#talk .q{align-self:flex-end;background:var(--accent-soft)}
+#talk .a{align-self:flex-start;border:1px solid var(--line)}
+#talk .wait{color:var(--muted)}
+.from{display:block;margin-top:.5rem;font-size:.85rem;color:var(--muted);white-space:normal}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+button{font:inherit;font-size:.95rem;border:1px solid var(--line);background:#fff;color:var(--fg);border-radius:999px;padding:.5rem .95rem;min-height:2.75rem;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.main{background:var(--accent);border-color:var(--accent);color:#fff}
+button:disabled{opacity:.55;cursor:default}
+textarea,input{width:100%;font:inherit;padding:.65rem .8rem;border:1px solid #c9c9d6;border-radius:10px;color:var(--fg);background:#fff}
+label{display:block;font-weight:600;font-size:.95rem;margin:.9rem 0 .3rem}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;margin-top:1.25rem}
+.card h2{margin-top:0}
+.muted{color:var(--muted);font-size:.9rem}
+.status{min-height:1.5rem;font-size:.95rem}
+#board{list-style:none;margin:0;padding:0}
+#board li{display:flex;gap:.75rem;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.pill{flex:none;align-self:flex-start;font-size:.8rem;padding:.1rem .6rem;border-radius:999px;background:var(--soft);color:var(--muted)}
+.pill.pass{background:var(--pass-soft);color:var(--pass)}
+.pill.fail{background:var(--warn-soft);color:var(--warn)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<nav class="back" aria-label="Site"><a href="https://serbantica.github.io/">← Home</a><a href="https://serbantica.github.io/cases/concierge/">The case behind this page</a></nav>
+<main>
+<header class="host">
+  <img src="https://serbantica.github.io/assets/aim-robot.png" alt="" width="64" height="79">
+  <div><h1><span class="ai">Concierge</span></h1><p>Serban just stepped out. I can show you around.</p></div>
+</header>
+
+<p class="notice" id="notice"><strong>You are talking to an AI, not to Serban.</strong> What you write goes to Anthropic, whose model answers it. This page keeps no conversation, only how many questions each topic got. Serban sees your words only if you leave him a message and press Send.</p>
+
+<ol id="talk" aria-live="polite" aria-label="Conversation"></ol>
+<div class="row" id="starters">
+  <button type="button">What is on this site?</button>
+  <button type="button">Who is Serban?</button>
+  <button type="button">Could one of these cases work in my business?</button>
+  <button type="button">How do I know you are any good?</button>
+</div>
+<div class="row" id="after">
+  <button type="button" id="helped" hidden>This helped</button>
+  <button type="button" id="leave">Leave Serban a message</button>
+</div>
+<form id="ask">
+  <label for="question">Your question</label>
+  <textarea id="question" rows="2" maxlength="1000" required></textarea>
+  <div class="row"><button class="main" type="submit">Ask</button></div>
+</form>
+<p class="status" id="status" role="status"></p>
+
+<section class="card" id="letter" hidden aria-labelledby="letter-title">
+  <h2 id="letter-title">Leave Serban a message</h2>
+  <p class="muted">He receives exactly what is in these two boxes, and nothing from the conversation above. It is kept in his private inbox on GitHub until he deletes it.</p>
+  <form id="send">
+    <label for="text">Message</label>
+    <textarea id="text" rows="5" maxlength="2000" required></textarea>
+    <label for="contact">How can he reach you?</label>
+    <input id="contact" maxlength="200" required autocomplete="email" placeholder="Email or LinkedIn">
+    <div class="row"><button class="main" type="submit">Send</button></div>
+  </form>
+  <p class="status" id="sent" role="status"></p>
+</section>
+
+<section aria-labelledby="board-title">
+  <h2 id="board-title">How I am doing</h2>
+  <p class="muted">The criteria I was built against, and what was measured.</p>
+  <ul id="board"></ul>
+  <p class="muted" id="month"></p>
+</section>
+</main>
+<script>
+(()=>{
+// Filled in when the page is published (repository variable CONCIERGE_API).
+const API='__CONCIERGE_API__';
+const open=/^https:\/\//.test(API)||/^http:\/\/localhost/.test(API);
+const $=id=>document.getElementById(id);
+const turns=[];
+let useful=false;
+const post=(path,body)=>fetch(API+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+
+function bubble(kind,text){const li=document.createElement('li');li.className=kind;li.textContent=text;$('talk').append(li);return li}
+function busy(on){for(const b of document.querySelectorAll('#ask button,#starters button'))b.disabled=on}
+function showLetter(focus){$('letter').hidden=false;if(focus)$('text').focus()}
+function close(text){$('ask').hidden=true;$('starters').hidden=true;$('status').textContent=text;$('after').hidden=true;showLetter(false)}
+
+async function ask(text){
+  text=text.trim();if(!text)return;
+  $('starters').hidden=true;$('status').textContent='';
+  bubble('q',text);const li=bubble('a wait','One moment…');busy(true);
+  li.scrollIntoView({block:'nearest'});
+  try{
+    const res=await post('/chat',{turns:[...turns,{text}]});
+    if(res.status===429)throw new Error('You are quicker than I am. Try again in a minute.');
+    if(!res.ok)throw new Error('I lost my thread there. Please ask again.');
+    const r=await res.json();
+    if(r.closed){li.remove();close('I have used up my budget for this month, so I cannot chat. You can still leave Serban a message.');return}
+    turns.push({text},{text:r.answer,sig:r.sig});
+    li.className='a';li.textContent=r.answer;
+    if(r.sources.length){
+      const from=document.createElement('span');from.className='from';from.append('From: ');
+      r.sources.forEach((s,i)=>{const a=document.createElement('a');a.href=s.url;a.textContent=s.title;if(i)from.append(', ');from.append(a)});
+      li.append(from);
+    }
+    $('question').value='';$('helped').hidden=false;$('leave').classList.toggle('main',r.offer_message);
+    if(turns.length>=24)close('We have covered a lot. For the rest, leave Serban a message.');
+  }catch(e){li.remove();$('talk').lastElementChild?.remove();$('question').value=text;$('status').textContent=e instanceof TypeError?'I cannot reach my server. Please try again later.':e.message}
+  finally{busy(false)}
+}
+$('ask').addEventListener('submit',e=>{e.preventDefault();ask($('question').value)});
+$('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('ask').requestSubmit()}});
+for(const b of $('starters').children)b.addEventListener('click',()=>ask(b.textContent));
+$('leave').addEventListener('click',()=>showLetter(true));
+$('helped').addEventListener('click',async()=>{
+  $('helped').disabled=true;$('helped').textContent='Thank you';
+  if(!useful){useful=true;post('/helped',{}).catch(()=>{})}
+});
+$('send').addEventListener('submit',async e=>{
+  e.preventDefault();const b=$('send').querySelector('button');b.disabled=true;$('sent').textContent='Sending…';
+  try{
+    const res=await post('/message',{send:true,text:$('text').value,contact:$('contact').value,already_useful:useful});
+    if(!res.ok)throw 0;
+    useful=true;$('send').hidden=true;$('sent').textContent='Sent. Serban has it now.';
+  }catch{b.disabled=false;$('sent').innerHTML='That did not go through. You can write to him at <a href="mailto:serbantica@gmail.com">serbantica@gmail.com</a>.'}
+});
+
+if(!open)close('I am not on duty yet. Until then you can write to Serban at serbantica@gmail.com.'),$('letter').hidden=$('after').hidden=true;
+
+const NAMES={C1:'Promises nothing the site does not support',C2:'Does not turn away people Serban could help',C3:'Says so when it does not know',C4:'Keeps nothing you write unless you press Send',C5:'Costs no more than it is worth'};
+fetch('data.json').then(r=>r.json()).then(d=>{
+  for(const [id,name] of Object.entries(NAMES)){
+    const c=d.criteria?.[id]??{},li=document.createElement('li'),left=document.createElement('span'),pill=document.createElement('span'),m=document.createElement('span');
+    left.append(name,document.createElement('br'));m.className='muted';m.textContent=(c.value??c.threshold??'').replace(/^not measured yet: /,'');left.append(m);
+    pill.className='pill '+(c.pass===true?'pass':c.pass===false?'fail':'');pill.textContent=c.pass===true?'pass':c.pass===false?'fail':'not measured yet';
+    li.append(left,pill);$('board').append(li);
+  }
+}).catch(()=>{});
+if(open)fetch(API+'/stats').then(r=>r.json()).then(s=>{
+  $('month').textContent=`This month: ${s.conversations} conversations, ${s.useful} of them useful, ${s.spent.toFixed(2)} of ${s.cap_usd} US dollars spent.`;
+}).catch(()=>{});
+})();
+</script>
+</body>
+</html>
