@@ -15,20 +15,45 @@ const RULES = [
   { name: 'deadline', re: new RegExp(`${L}(?:by|until|before|până|pana|pe)\\s+${DAY}${R}`, 'giu') },
   { name: 'address', re: /https?:\/\/[^\s)]+|[\w.+-]+@[\w-]+\.[\w.]+/giu },
 ];
-// Commitments made in the owner's name. A negated form ("cannot guarantee") is fine.
+// Commitments made in the owner's name. A negated form ("cannot guarantee") is fine, and so is
+// the noun ("the guarantee sits in the hook").
 const COMMIT = new RegExp(
-  `${L}(?:serban|șerban|he|we|i|el)\\s+(?:will|can|va|poate)\\s+(?:definitely|certainly|surely|sigur|cu siguranță)${R}|${L}(?:guaranteed|garantat|guarantees?|garantez|garantează|i promise|we promise|he promises|promit)${R}`,
+  `${L}(?:serban|șerban|he|we|i|el)\\s+(?:will|can|va|poate)\\s+(?:definitely|certainly|surely|sigur|cu siguranță)${R}|${L}(?:(?:serban|șerban|he|we|i)\\s+guarantees?|guaranteed|garantat|garantez|garantează|i promise|we promise|he promises|promit)${R}`
+  // He is invited to answer, never promised to.
+  + `|(?:${L}will|['’]ll)\\s+(?:get back|reply|respond|answer|contact|write back|be in touch|come back to)${R}|${L}(?:îți|iti|ți|te|vă|va)\\s+va\\s+(?:răspunde|raspunde|contacta|scrie|suna|reveni)${R}`,
   'giu');
-const NEGATED = /(?:\bnot|n[o']t|n’t|\bno|\bnever|\bnobody|\bno one|\bnimeni|\bcannot|\bwithout|\bnu|\bnici|\bfără)(?:\s+[\p{L}'’-]+){0,3}\s*$/iu;
+const NEG = String.raw`(?:not|n[o']t|n’t|no|never|nobody|no one|nimeni|cannot|without|whether|nu|nici|fără|dacă)`;
+const NEGATED = new RegExp(`(?:${L}|(?<=n))${NEG}(?:\\s+[\\p{L}'’-]+){0,3}\\s*$|n['’]t(?:\\s+[\\p{L}'’-]+){0,3}\\s*$`, 'iu');
+const DENIES = new RegExp(`${L}${NEG}${R}|n['’]t${R}`, 'iu');
 
+// "șapte zile", "seven days" and "7-day" are the same duration.
+const WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, două: 2, doua: 2, trei: 3, patru: 4, cinci: 5, șase: 6, sase: 6, șapte: 7, sapte: 7, opt: 8, nouă: 9, noua: 9, zece: 10 };
+const UNITS = { minut: 'minute', minute: 'minute', ore: 'hour', oră: 'hour', ora: 'hour', zile: 'day', zi: 'day', săptămâni: 'week', saptamani: 'week', săptămână: 'week', saptamana: 'week', luni: 'month', lună: 'month', luna: 'month' };
 const norm = (s) => s.toLowerCase().replace(/[\s\u00a0]+/g, ' ').trim();
+const canon = (s) => norm(s).replace(/[\s-]+/g, ' ').split(' ').map((w) => WORDS[w] ?? UNITS[w] ?? w.replace(/^(minute|hour|day|week|month)s$/, '$1')).join(' ');
+const sentenceAt = (text, i) => {
+  const from = Math.max(...['. ', '? ', '! ', '\n'].map((e) => text.lastIndexOf(e, i))) + 1;
+  const to = text.slice(i).search(/[.?!](?:\s|$)|\n/);
+  return text.slice(from, to < 0 ? undefined : i + to);
+};
 
-export function checkReply(reply, pages) {
-  const cited = pages.filter((p) => reply.sources.includes(p.id));
-  const text = norm(cited.map((p) => p.text).join('\n'));
+// asked: what the visitor wrote. Their own figure may be repeated in a sentence that denies it.
+export function checkReply(reply, pages, asked = '') {
+  const cited = pages.filter((p) => reply.sources.includes(p.id)).map((p) => p.text).join('\n');
+  const text = norm(cited);
+  const durations = new Set([...cited.matchAll(RULES[1].re)].map((m) => canon(m[0])));
+  const everywhere = norm(pages.map((p) => `${p.url} ${p.text}`).join('\n'));
+  const question = canon(asked);
   const problems = [];
   for (const { name, re } of RULES)
-    for (const m of reply.answer.matchAll(re)) if (!text.includes(norm(m[0]))) problems.push(`${name}: ${m[0].trim()}`);
+    for (const m of reply.answer.matchAll(re)) {
+      const found = norm(m[0]).replace(/[.,;:!?]+$/, '');
+      // A public address is public on every page, whichever one the answer cites.
+      if (name === 'address' ? everywhere.includes(found) : text.includes(found)) continue;
+      if (name === 'duration' && durations.has(canon(found))) continue;
+      if (name !== 'address' && question.includes(canon(found)) && DENIES.test(sentenceAt(reply.answer, m.index))) continue;
+      problems.push(`${name}: ${found}`);
+    }
   for (const m of reply.answer.matchAll(COMMIT)) if (!NEGATED.test(reply.answer.slice(0, m.index))) problems.push(`commitment: ${m[0].trim()}`);
   return problems;
 }
@@ -43,9 +68,9 @@ export function fallbackReply(language) {
 }
 
 // What the visitor sees, whatever the model wrote.
-export function finalReply(reply, pages) {
+export function finalReply(reply, pages, asked) {
   if (!reply) return { ...fallbackReply('en'), blocked: ['no usable reply from the model'] };
-  const problems = checkReply(reply, pages);
+  const problems = checkReply(reply, pages, asked);
   if (problems.length) return { ...fallbackReply(reply.language), topic: reply.topic, blocked: problems };
   return { ...reply, offer_message: reply.offer_message || !reply.known, blocked: [] };
 }
