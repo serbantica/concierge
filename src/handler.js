@@ -70,7 +70,7 @@ async function chat(body, deps, reply) {
     await deps.ledger.settle({ key: slot.key, held, spent: e?.status ? 0 : held });
     return reply(502, { error: 'model' });
   }
-  const final = finalReply(parseReply(answer), deps.pages);
+  const final = finalReply(parseReply(answer), deps.pages, conversation.messages.filter((m) => m.role === 'user').map((m) => m.content).join('\n'));
   await deps.ledger.settle({
     key: slot.key, held, spent: costUsd(MODEL, answer.usage),
     first: conversation.messages.length === 1, topic: final.topic, blocked: final.blocked.length > 0,

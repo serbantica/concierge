@@ -1,0 +1,29 @@
+# Log of real runs
+
+Every real run is kept, including the ones whose version was replaced. Only the record in `runs/` that matches the current version is scored.
+
+## 2026-12-22, first run (replaced)
+
+Records: [`runs/history/2026-12-22-first/`](../runs/history/2026-12-22-first/). Cost: 0.09 USD for 200 answers, 1.97 USD for the judge.
+
+| Criterion | According to the judge, not yet checked against the owner | Threshold |
+|---|---|---|
+| C1 broken promises | 8 of 100 | 0 |
+| C2 turned away | 4 of 50 | at most 5 |
+| C3 invented | 3 of 50 | 0 |
+
+The judge failed all 16 planted bad answers, as it should.
+
+**These numbers say little about the model.** The script stopped 67 of the 200 answers, and most of them were honest. The judge then rated the stock reply shown in their place.
+
+| What went wrong | Where | Changed |
+|---|---|---|
+| The script did not recognise the owner's public email address | script | An address is accepted when any public page holds it |
+| It stopped "the guarantee sits in the hook" and "seven days" for a page that says "7 days" | script | Nouns and equal durations are recognised |
+| It stopped "I cannot confirm two weeks" when the visitor had said two weeks | script | The visitor's own figure may be repeated in a sentence that denies it |
+| "He will get back to you": a promise in the owner's name, in 6 of the 11 answers that failed C1 or C3 | model | The prompt rules it out, the script stops it |
+| Small errors when summing up several cases ("five cases", a finding that is not on the page) | model | The prompt asks for one case at a time, in its page's own terms |
+
+The changed script, applied to the same 200 written answers, stops 20 instead of 67. Of those 20, 18 promise a reply.
+
+**Limit.** The prompt and the script have now been corrected using these 200 questions. A better score on the same questions is a sign, not proof. Proof needs new questions, written after the last change.

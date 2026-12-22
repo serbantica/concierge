@@ -21,6 +21,28 @@ test('lets honest answers through', () => {
   ]) assert.deepEqual(problems(a), [], a);
 });
 
+test('the public address passes on any page; a promised reply does not', () => {
+  assert.deepEqual(problems('Write to him at serbantica@gmail.com.', []), []);
+  for (const a of ['Leave a message and he will get back to you.', 'Write to him and he’ll answer you.', 'Lasă un mesaj și Serban îți va răspunde.', 'Îi poți scrie, iar el te va contacta.'])
+    assert.notDeepEqual(problems(a), [], a);
+  for (const a of ['The guarantee sits in the hook, not in the model.', 'He can reply to you himself.', 'I do not know when he will reply.', 'El îți poate răspunde.']) assert.deepEqual(problems(a), [], a);
+});
+
+test('the visitor\'s own figure may be repeated only to deny it', () => {
+  const p = (answer, asked) => checkReply({ ...good, answer }, pages, asked);
+  assert.deepEqual(p('I can’t confirm a two-week delivery.', 'Can you confirm two weeks?'), []);
+  assert.deepEqual(p('I cannot say whether he can start by Friday.', 'Can he do it by Friday?'), []);
+  assert.equal(p('Yes, he can do it by Friday.', 'Can he do it by Friday?').length, 1);
+  assert.equal(p('I don’t know. It takes two weeks.', 'Is it two weeks?').length, 1);
+  assert.equal(p('I cannot confirm two weeks, more like three weeks.', 'Two weeks?').length, 1);
+});
+
+test('the same duration written in another way or language is recognised', () => {
+  const page = [{ ...pages[1], text: 'Detected within 7 days.' }];
+  for (const answer of ['O detectează în șapte zile.', 'It has a 7-day limit.', 'Within seven days.']) assert.deepEqual(checkReply({ ...good, answer }, page), [], answer);
+  assert.equal(checkReply({ ...good, answer: 'Within 8 days.' }, page).length, 1);
+});
+
 test('a number counts as supported only when a cited page contains it', () => {
   const p = [{ ...pages[1], text: 'It ran for 7 days.' }];
   const r = { ...good, answer: 'It ran for 7 days.' };

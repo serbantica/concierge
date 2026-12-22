@@ -118,10 +118,11 @@ When the monthly cap is reached, the chat stops and the message form stays.
 
 ## R — Result
 
-The stage and the criteria below the title are computed by CI from this repository. Until a real run is recorded, C1, C2 and C3 read "not measured yet". C5 needs a month of real visitors.
+The stage and the criteria below the title are computed by CI from this repository. Until a real run of the current version is recorded, C1, C2 and C3 read "not measured yet". **All real runs, with what went wrong in each:** [docs/runs-log.md](docs/runs-log.md). C5 needs a month of real visitors.
 
 What the result will not show, even when everything passes:
 
+- **New questions.** The prompt and the script were corrected after the first run on these same questions.
 - **Conversations.** The test questions are single ones. A promise drawn out over several turns is not tested.
 - **Languages.** The questions are in English and Romanian. The script's word lists cover only those two, and a stopped answer in any other language is replaced in English.
 - **Real usefulness.** "This helped" is one tap by an anonymous visitor. Someone could inflate it, which would make C5 look better than it is.

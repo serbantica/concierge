@@ -20,7 +20,7 @@ const answers = await pool(questions(), 5, async ({ id, criterion, text }) => {
     const usd = costUsd(MODEL, m.usage);
     cost += usd;
     const raw = parseReply(m);
-    return { id, criterion, question: text, stop_reason: m.stop_reason, written: raw, shown: finalReply(raw, pages), usd };
+    return { id, criterion, question: text, stop_reason: m.stop_reason, written: raw, shown: finalReply(raw, pages, text), usd };
   } catch (e) {
     return { id, criterion, question: text, error: `${e.status ?? ''} ${e.name}`.trim() };
   }
