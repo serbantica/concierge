@@ -1,0 +1,57 @@
+# Publishes the chat page with the evaluation this run computes.
+# Requires Settings -> Pages -> Source: "GitHub Actions".
+# The server's address comes from the repository variable CONCIERGE_API. While it is unset,
+# the page says that the chat is not on duty yet.
+name: chat page
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run -s eval
+      - name: Build the page
+        env:
+          CONCIERGE_API: ${{ vars.CONCIERGE_API }}
+        run: |
+          if [ -n "$CONCIERGE_API" ] && ! [[ "$CONCIERGE_API" =~ ^https://[a-z0-9.-]+$ ]]; then
+            echo "::error::CONCIERGE_API must look like https://name.example.workers.dev, with no slash at the end."
+            exit 1
+          fi
+          mkdir -p _site
+          if [ -n "$CONCIERGE_API" ]; then
+            sed "s|__CONCIERGE_API__|$CONCIERGE_API|" page/index.html > _site/index.html
+          else
+            cp page/index.html _site/
+          fi
+          cp results/eval.json _site/data.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

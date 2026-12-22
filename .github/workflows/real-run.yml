@@ -1,0 +1,63 @@
+# Asks the real model all 200 questions, has the judge read the answers, and pushes the record
+# to a new branch for a pull request. Started by hand only: it costs money.
+# CI and the site build never call a model; they score the committed record.
+name: real run
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: real-run
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: npm ci --no-audit --no-fund
+      - name: Record the answers and the verdicts
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::Add the repository secret ANTHROPIC_API_KEY first (Settings -> Secrets and variables -> Actions)."
+            exit 1
+          fi
+          mkdir -p runs
+          npm run -s record
+          npm run -s judge
+          npm run -s ratings:sample
+      - name: Score it (no model call)
+        run: |
+          npm run -s eval | tee eval.txt
+          {
+            echo '## Real run'
+            echo '```'
+            cat eval.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-run-${{ github.run_id }}
+          path: |
+            runs/
+            docs/ratings/
+          retention-days: 90
+      - name: Push the record to a branch for review
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "real-run/${{ github.run_id }}"
+          git add runs docs/ratings
+          git commit -m "Record a real run (workflow run ${{ github.run_id }})"
+          git push origin "real-run/${{ github.run_id }}"

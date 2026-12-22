@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Before any install: the site build runs both without installing packages.
+      - name: Tests
+        run: npm test
+      - name: Criteria and stage
+        run: |
+          npm run -s eval | tee eval.txt
+          {
+            echo '## Stage (computed)'
+            echo '```'
+            cat eval.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: The server builds
+        run: npm ci --no-audit --no-fund && npx wrangler deploy --dry-run --outdir dist
+        env:
+          WRANGLER_SEND_METRICS: "false"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval
+          path: results/eval.json

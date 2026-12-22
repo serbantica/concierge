@@ -1,0 +1,21 @@
+{
+  "name": "concierge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A host for a site whose owner is away: answers from the public pages, says when it does not know, takes a message.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "eval": "node src/eval.js",
+    "knowledge": "node scripts/build-knowledge.js",
+    "record": "node scripts/record-answers.js",
+    "judge": "node scripts/record-judge.js",
+    "ratings:sample": "node scripts/ratings-sample.js",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": { "@anthropic-ai/sdk": "^1.24.0" },
+  "devDependencies": { "wrangler": "^4.176.2" }
+}

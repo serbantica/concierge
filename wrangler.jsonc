@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "concierge",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Off on purpose: nothing a visitor writes may end up in a log (criterion C4).
+  "observability": { "enabled": false },
+  "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }],
+  "vars": {
+    "SITE_ORIGIN": "https://serbantica.github.io",
+    "INBOX_REPO": "serbantica/concierge-inbox"
+  },
+  "durable_objects": { "bindings": [{ "name": "LEDGER", "class_name": "LedgerObject" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LedgerObject"] }],
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }]
+  // Secrets, set by the deploy workflow: ANTHROPIC_API_KEY, INBOX_TOKEN, SIGNING_KEY
+}

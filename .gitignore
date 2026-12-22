@@ -1,0 +1,6 @@
+node_modules/
+results/
+.wrangler/
+dist/
+.dev.vars
+_site/
