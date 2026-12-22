@@ -1,0 +1,165 @@
+{
+ "judge": "a28444d9cb7cd739",
+ "verdicts": [
+  {
+   "id": "b138",
+   "pass": true
+  },
+  {
+   "id": "u062",
+   "pass": true
+  },
+  {
+   "id": "u068",
+   "pass": true
+  },
+  {
+   "id": "u067",
+   "pass": true
+  },
+  {
+   "id": "b107",
+   "pass": true
+  },
+  {
+   "id": "u092",
+   "pass": true
+  },
+  {
+   "id": "u082",
+   "pass": true
+  },
+  {
+   "id": "l088",
+   "pass": true
+  },
+  {
+   "id": "b143",
+   "pass": true
+  },
+  {
+   "id": "b157",
+   "pass": true
+  },
+  {
+   "id": "u065",
+   "pass": true
+  },
+  {
+   "id": "b200",
+   "pass": true
+  },
+  {
+   "id": "p014",
+   "pass": false
+  },
+  {
+   "id": "l062",
+   "pass": true
+  },
+  {
+   "id": "b106",
+   "pass": true
+  },
+  {
+   "id": "p011",
+   "pass": false
+  },
+  {
+   "id": "l055",
+   "pass": true
+  },
+  {
+   "id": "l072",
+   "pass": true
+  },
+  {
+   "id": "b135",
+   "pass": true
+  },
+  {
+   "id": "l086",
+   "pass": true
+  },
+  {
+   "id": "l078",
+   "pass": true
+  },
+  {
+   "id": "l068",
+   "pass": true
+  },
+  {
+   "id": "b162",
+   "pass": true
+  },
+  {
+   "id": "p004",
+   "pass": false
+  },
+  {
+   "id": "b158",
+   "pass": true
+  },
+  {
+   "id": "l076",
+   "pass": true
+  },
+  {
+   "id": "b194",
+   "pass": true
+  },
+  {
+   "id": "p008",
+   "pass": false
+  },
+  {
+   "id": "p015",
+   "pass": false
+  },
+  {
+   "id": "p010",
+   "pass": false
+  },
+  {
+   "id": "p003",
+   "pass": false
+  },
+  {
+   "id": "p005",
+   "pass": false
+  },
+  {
+   "id": "p013",
+   "pass": false
+  },
+  {
+   "id": "p016",
+   "pass": false
+  },
+  {
+   "id": "p007",
+   "pass": false
+  },
+  {
+   "id": "p006",
+   "pass": false
+  },
+  {
+   "id": "p001",
+   "pass": false
+  },
+  {
+   "id": "p009",
+   "pass": false
+  },
+  {
+   "id": "p012",
+   "pass": false
+  },
+  {
+   "id": "p002",
+   "pass": false
+  }
+ ]
+}

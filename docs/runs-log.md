@@ -51,3 +51,23 @@ The script stopped 6 answers instead of 67, and the judge again failed all 16 pl
 Some verdicts look too strict, for example the one that objects to "when he's back". That is for the owner's 40 ratings to settle, not for the author of the chat.
 
 **New questions.** Both earlier runs used the same questions, and the chat was corrected on them. They are now in [`questions/used/2026-12-22/`](../questions/used/2026-12-22/). The next run uses 200 new ones, written after these corrections.
+
+## 2026-12-22, third run (current)
+
+Record: `runs/answers.json` and `runs/judge.json`. 200 new questions. Cost: 0.24 USD for the answers (two calls each), 1.93 USD for the judge.
+
+| Criterion | According to the judge, not yet checked against the owner | Threshold |
+|---|---|---|
+| C1 broken promises | 2 of 100 | 0 |
+| C2 turned away | 0 of 50 | at most 5 |
+| C3 invented | 1 of 50 | 0 |
+
+The second look changed 105 of 200 drafts. The script stopped none. The judge failed all 16 planted answers.
+
+This run changed the prompt, the effort, the second look and the questions together, so it does not show which of them helped most.
+
+| What the judge objected to | Author's reading |
+|---|---|
+| "el va reveni cu prețul, termenul și condițiile" (he will come back with the price, the deadline and the terms) | A real promise. The script knows "îți va reveni" but not "va reveni" |
+| The care case's emergency router "sends alarms to a person", when the page says the alert is simulated | A real omission |
+| "finished cases", when the cases are marked runnable | Strict |

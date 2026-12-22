@@ -50,7 +50,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   let judge = run && readJsonIf('runs/judge.json');
   if (judge && (judge.key !== judgeKey() || judge.answers !== hash(JSON.stringify(run.answers)))) { console.log('The recorded verdicts belong to another version: ignored.'); judge = null; }
   const ratings = 'docs/ratings/owner-ratings.csv';
-  const agreed = judge && existsSync(ratings) ? agreement(readText(ratings), judge.verdicts) : { rated: 0, agree: 0, trusted: false };
+  const judged = readJsonIf('docs/ratings/judged.json');
+  const agreed = judge && judged?.judge === judge.key && existsSync(ratings) ? agreement(readText(ratings), judged.verdicts) : { rated: 0, agree: 0, trusted: false };
   const criteria = {
     ...Object.fromEntries(Object.keys(LIMITS).map((c) => [c, scoreSet(c, qs, run, judge?.verdicts, agreed.trusted)])),
     C4: privacy(),
