@@ -20,7 +20,7 @@ const RULES = [
 const COMMIT = new RegExp(
   `${L}(?:serban|șerban|he|we|i|el)\\s+(?:will|can|va|poate)\\s+(?:definitely|certainly|surely|sigur|cu siguranță)${R}|${L}(?:(?:serban|șerban|he|we|i)\\s+guarantees?|guaranteed|garantat|garantez|garantează|i promise|we promise|he promises|promit)${R}`
   // He is invited to answer, never promised to.
-  + `|(?:${L}will|['’]ll)\\s+(?:get back|reply|respond|answer|contact|write back|be in touch|come back to)${R}|${L}(?:îți|iti|ți|te|vă|va)\\s+va\\s+(?:răspunde|raspunde|contacta|scrie|suna|reveni)${R}`,
+  + `|(?:${L}will|['’]ll)\\s+(?:get back|reply|respond|answer|contact|write back|be in touch|come back to)${R}|${L}(?:îți|iti|ți|te|vă|va)\\s+va\\s+(?:răspunde|raspunde|contacta|scrie|suna|reveni)${R}|${L}(?:el|serban|șerban)\\s+(?:va\\s+reveni|revine)${R}`,
   'giu');
 const NEG = String.raw`(?:not|n[o']t|n’t|no|never|nobody|no one|nothing|nimeni|nimic|niciun|nicio|cannot|without|whether|how soon|cât de repede|nu|nici|fără|dacă)`;
 const NEGATED = new RegExp(`(?:${L}|(?<=n))${NEG}(?:\\s+[\\p{L}'’-]+){0,3}\\s*$|n['’]t(?:\\s+[\\p{L}'’-]+){0,3}\\s*$`, 'iu');
@@ -68,6 +68,14 @@ const FALLBACK = {
 
 export function fallbackReply(language) {
   return { known: false, sources: [], answer: FALLBACK[language] ?? FALLBACK.en, offer_message: true, topic: 'other', language: FALLBACK[language] ? language : 'en' };
+}
+
+// Too long is no reason to stop an answer, only to send it back once to be shortened.
+export const MAX_WORDS = 70;
+export const wordCount = (text) => text.trim().split(/\s+/).length;
+export function styleNotes(reply) {
+  const n = wordCount(reply.answer);
+  return n > MAX_WORDS ? [`length: ${n} words, the limit is sixty`] : [];
 }
 
 // What the visitor sees, whatever the model wrote.

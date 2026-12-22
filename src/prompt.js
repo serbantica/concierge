@@ -32,7 +32,7 @@ export function buildRequest({ prompt, pages, messages, model = MODEL }) {
 // The second look: the same request, so the pages come from the cache, plus the draft and what
 // the script found in it.
 export function buildReview(req, draftMessage, reviewPrompt, problems) {
-  const found = problems.length ? `\n\nA script found these in the answer and will stop it if they stay:\n${problems.map((p) => `- ${p}`).join('\n')}` : '';
+  const found = problems.length ? `\n\nA script found these in the answer. Fix each one:\n${problems.map((p) => `- ${p}`).join('\n')}` : '';
   return { ...req, messages: [...req.messages, { role: 'assistant', content: draftMessage.content }, { role: 'user', content: reviewPrompt.trim() + found }] };
 }
 

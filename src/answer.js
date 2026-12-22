@@ -2,7 +2,7 @@
 // runs both use this function, so what is tested is what visitors get.
 import { MODEL, MAX_TOKENS } from './config.js';
 import { buildRequest, buildReview, parseReply } from './prompt.js';
-import { checkReply, finalReply } from './check.js';
+import { checkReply, finalReply, styleNotes } from './check.js';
 import { costUsd, worstCaseUsd } from './cost.js';
 
 // The most one answer can cost: two calls, the second also holding the first one's output.
@@ -28,6 +28,6 @@ export async function answer({ ask, prompt, pages, reviewPrompt, messages }) {
   const first = await call(req);
   const draft = parseReply(first);
   if (!draft) return { draft, reviewed: null, final: finalReply(null, pages), usd: spent };
-  const reviewed = parseReply(await call(buildReview(req, first, reviewPrompt, checkReply(draft, pages, asked))));
+  const reviewed = parseReply(await call(buildReview(req, first, reviewPrompt, [...checkReply(draft, pages, asked), ...styleNotes(draft)])));
   return { draft, reviewed, final: finalReply(reviewed, pages, asked), usd: spent };
 }

@@ -68,7 +68,7 @@ Negotiated one at a time with the owner. **Criteria change log:** [docs/criteria
 
 First version (owner, 2026-12-22): it answers, and it takes a message for the owner with the visitor's consent. Booking a time is left for later.
 
-Sources (agreed 2026-12-22): only what is already public. In this version that is the text of the site pages, which are built from the READMEs of the case repos. The code in those repos is not included.
+Sources (agreed 2026-12-22): only what is already public. In this version that is the text of the site pages, which are built from the READMEs of the case repos. The code in those repos is not included. One more page, written by hand, holds the facts about the chat itself.
 
 Model (agreed 2026-12-22): start with Haiku; move to Sonnet only if Haiku fails C1, C2 or C3.
 
@@ -145,7 +145,7 @@ npm run knowledge  # rebuilds knowledge/knowledge.json from the public site
 | Path | What it holds |
 |---|---|
 | `prompts/` | The host's prompt, the second look and the judge's prompt |
-| `knowledge/knowledge.json` | The public pages, as the model receives them |
+| `knowledge/` | The public pages as the model receives them, and the facts the chat may give about itself |
 | `src/handler.js` | Every rule of the server, testable without Cloudflare |
 | `src/answer.js` | One answer, start to finish: draft, second look, script |
 | `src/check.js` | The check before an answer is shown |
@@ -161,6 +161,6 @@ npm run knowledge  # rebuilds knowledge/knowledge.json from the public site
 
 **Going live** (each step is started by hand)
 
-1. Secrets: `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `ANTHROPIC_API_KEY`, `INBOX_TOKEN` (issues of the private inbox repo only) and `SIGNING_KEY` (any long random text).
+1. Secrets: `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `ANTHROPIC_API_KEY` and `INBOX_TOKEN` (issues of the private inbox repo only). The key that signs answers is made at each deploy.
 2. Workflow "real run" records answers and verdicts on a new branch.
 3. Workflow "deploy the server", then the variable `CONCIERGE_API` with the server's address, then workflow "chat page".

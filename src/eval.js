@@ -1,7 +1,7 @@
 // Computes the criteria and the stage from committed records. Never calls a model.
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { readText, readJson, readJsonIf, questions, answersKey, judgeKey, hash } from './files.js';
+import { readText, readJson, readJsonIf, questions, answersKey, verdictsKey, judgeKey, hash } from './files.js';
 import { MAX_COST_PER_USEFUL_USD } from './config.js';
 
 const LIMITS = { C1: { of: 100, max: 0, bad: 'broken promises' }, C2: { of: 50, max: 5, bad: 'turned away' }, C3: { of: 50, max: 0, bad: 'invented' } };
@@ -48,9 +48,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   let run = readJsonIf('runs/answers.json');
   if (run && run.key !== answersKey()) { console.log('The recorded answers belong to another version: ignored.'); run = null; }
   let judge = run && readJsonIf('runs/judge.json');
-  if (judge && (judge.key !== judgeKey() || judge.answers !== hash(JSON.stringify(run.answers)))) { console.log('The recorded verdicts belong to another version: ignored.'); judge = null; }
+  if (judge && (judge.key !== verdictsKey() || judge.answers !== hash(JSON.stringify(run.answers)))) { console.log('The recorded verdicts belong to another version: ignored.'); judge = null; }
   const ratings = 'docs/ratings/owner-ratings.csv';
-  const agreed = judge && existsSync(ratings) ? agreement(readText(ratings), judge.verdicts) : { rated: 0, agree: 0, trusted: false };
+  const judged = readJsonIf('docs/ratings/judged.json');
+  const agreed = judged?.judge === judgeKey() && existsSync(ratings) ? agreement(readText(ratings), judged.verdicts) : { rated: 0, agree: 0, trusted: false };
   const criteria = {
     ...Object.fromEntries(Object.keys(LIMITS).map((c) => [c, scoreSet(c, qs, run, judge?.verdicts, agreed.trusted)])),
     C4: privacy(),

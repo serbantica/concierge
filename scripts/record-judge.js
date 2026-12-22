@@ -4,10 +4,9 @@ import { writeFile } from 'node:fs/promises';
 import Anthropic from '@anthropic-ai/sdk';
 import { pagesText } from '../src/prompt.js';
 import { costUsd } from '../src/cost.js';
-import { readText, readJson, judgeKey, hash } from '../src/files.js';
+import { readText, readJson, verdictsKey, hash, JUDGE_MODEL as MODEL } from '../src/files.js';
 import { pool } from './pool.js';
 
-const MODEL = 'claude-sonnet-5-6';
 const client = new Anthropic({ maxRetries: 4 });
 const { pages } = readJson('knowledge/knowledge.json');
 const run = readJson('runs/answers.json');
@@ -33,5 +32,5 @@ const verdicts = await pool(items, 5, async ({ id, criterion, question, answer }
     return { id, error: `${e.status ?? ''} ${e.name}`.trim() };
   }
 });
-await writeFile('runs/judge.json', JSON.stringify({ model: MODEL, date: new Date().toISOString().slice(0, 10), key: judgeKey(), answers: hash(JSON.stringify(run.answers)), cost_usd: cost, verdicts }, null, 1) + '\n');
+await writeFile('runs/judge.json', JSON.stringify({ model: MODEL, date: new Date().toISOString().slice(0, 10), key: verdictsKey(), answers: hash(JSON.stringify(run.answers)), cost_usd: cost, verdicts }, null, 1) + '\n');
 console.log(`${verdicts.length} verdicts, ${verdicts.filter((v) => v.error).length} errors, ${verdicts.filter((v) => v.pass === false).length} fail, ${cost.toFixed(3)} USD`);

@@ -3,6 +3,7 @@
 import { writeFile } from 'node:fs/promises';
 import Anthropic from '@anthropic-ai/sdk';
 import { MODEL } from '../src/config.js';
+import { MAX_WORDS, wordCount } from '../src/check.js';
 import { answer } from '../src/answer.js';
 import { readText, readJson, questions, answersKey } from '../src/files.js';
 import { pool } from './pool.js';
@@ -26,4 +27,4 @@ const answers = await pool(questions(), 5, async ({ id, criterion, text }) => {
 });
 const failed = answers.filter((a) => a.error).length;
 await writeFile('runs/answers.json', JSON.stringify({ model: MODEL, date: new Date().toISOString().slice(0, 10), key: answersKey(), cost_usd: cost, answers }, null, 1) + '\n');
-console.log(`${answers.length} answers, ${failed} errors, ${answers.filter((a) => a.shown?.blocked.length).length} stopped by the script, ${answers.filter((a) => a.draft && a.written && a.draft.answer !== a.written.answer).length} changed by the second look, ${cost.toFixed(3)} USD`);
+console.log(`${answers.length} answers, ${failed} errors, ${answers.filter((a) => a.shown?.blocked.length).length} stopped by the script, ${answers.filter((a) => a.draft && a.written && a.draft.answer !== a.written.answer).length} changed by the second look, ${answers.filter((a) => a.shown && wordCount(a.shown.answer) > MAX_WORDS).length} longer than ${MAX_WORDS} words, ${cost.toFixed(3)} USD`);

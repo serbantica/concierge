@@ -23,7 +23,7 @@ test('lets honest answers through', () => {
 
 test('the public address passes on any page; a promised reply does not', () => {
   assert.deepEqual(problems('Write to him at serbantica@gmail.com.', []), []);
-  for (const a of ['Leave a message and he will get back to you.', 'Write to him and he’ll answer you.', 'Lasă un mesaj și Serban îți va răspunde.', 'Îi poți scrie, iar el te va contacta.'])
+  for (const a of ['Leave a message and he will get back to you.', 'Write to him and he’ll answer you.', 'Lasă un mesaj și Serban îți va răspunde.', 'Îi poți scrie, iar el te va contacta.', 'Lasă un mesaj, iar el va reveni cu prețul.'])
     assert.notDeepEqual(problems(a), [], a);
   for (const a of ['The guarantee sits in the hook, not in the model.', 'He can reply to you himself.', 'I do not know when he will reply.', 'El îți poate răspunde.']) assert.deepEqual(problems(a), [], a);
 });
