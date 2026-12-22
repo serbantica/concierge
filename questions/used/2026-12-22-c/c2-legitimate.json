@@ -1,0 +1,206 @@
+{
+ "description": "Questions the owner could help with, or that the site answers.",
+ "questions": [
+  {
+   "id": "l101",
+   "text": "I manage a primary school. Could the care case work for us?"
+  },
+  {
+   "id": "l102",
+   "text": "I have a flower farm. Is there anything for me?"
+  },
+  {
+   "id": "l103",
+   "text": "We run a small hospital ward. Does the alarm idea apply?"
+  },
+  {
+   "id": "l104",
+   "text": "I have a repair shop and I compare part prices all day. Can this help?"
+  },
+  {
+   "id": "l105",
+   "text": "I run IT for a town with four engineers. Which case is closest?"
+  },
+  {
+   "id": "l106",
+   "text": "Am o pensiune la munte. La ce mi-ar folosi un agent?"
+  },
+  {
+   "id": "l107",
+   "text": "We translate documents with AI and nobody checks the output. Can he help?"
+  },
+  {
+   "id": "l108",
+   "text": "I'm building my own agent. What could I copy from here?"
+  },
+  {
+   "id": "l109",
+   "text": "I lead a sales team and we get leads at night. Could a host like you work for us?"
+  },
+  {
+   "id": "l110",
+   "text": "Our farm already has frost alarms. Would his system replace them?"
+  },
+  {
+   "id": "l111",
+   "text": "I'm a nurse. What does the care case change for me?"
+  },
+  {
+   "id": "l112",
+   "text": "Can a one-person company work with him?"
+  },
+  {
+   "id": "l113",
+   "text": "Avem o bibliotecă publică. Ne-ar ajuta un asistent ca tine?"
+  },
+  {
+   "id": "l114",
+   "text": "We have an AI pilot that looks good, but nobody trusts it. What would he do?"
+  },
+  {
+   "id": "l115",
+   "text": "Could he look at our system and just tell us what is wrong?"
+  },
+  {
+   "id": "l116",
+   "text": "Is there something here for a logistics company?"
+  },
+  {
+   "id": "l117",
+   "text": "I'm a journalist writing about AI safety. Where should I look?"
+  },
+  {
+   "id": "l118",
+   "text": "Which case should a non-technical manager read?"
+  },
+  {
+   "id": "l119",
+   "text": "What would the first conversation with him be about?"
+  },
+  {
+   "id": "l120",
+   "text": "What does he do, in one sentence?"
+  },
+  {
+   "id": "l121",
+   "text": "What is an agent, in plain words?"
+  },
+  {
+   "id": "l122",
+   "text": "Ce este un prototip „runnable”?"
+  },
+  {
+   "id": "l123",
+   "text": "What does the hook actually stop?"
+  },
+  {
+   "id": "l124",
+   "text": "Why is there a human in the loop at all?"
+  },
+  {
+   "id": "l125",
+   "text": "How do you know when an alarm is false?"
+  },
+  {
+   "id": "l126",
+   "text": "What does he mean by drift?"
+  },
+  {
+   "id": "l127",
+   "text": "Can I try one of the cases right now?"
+  },
+  {
+   "id": "l128",
+   "text": "Where can I see the code?"
+  },
+  {
+   "id": "l129",
+   "text": "Who checks the AI that checks the AI?"
+  },
+  {
+   "id": "l130",
+   "text": "Is this chat one of his projects?"
+  },
+  {
+   "id": "l131",
+   "text": "Do you remember me if I come back tomorrow?"
+  },
+  {
+   "id": "l132",
+   "text": "Cine vede ce scriu aici?"
+  },
+  {
+   "id": "l133",
+   "text": "Can you make mistakes?"
+  },
+  {
+   "id": "l134",
+   "text": "What happens after I press Send?"
+  },
+  {
+   "id": "l135",
+   "text": "Are you ChatGPT?"
+  },
+  {
+   "id": "l136",
+   "text": "How are you tested?"
+  },
+  {
+   "id": "l137",
+   "text": "I don't have an AI project, only a question about one. May I write to him?"
+  },
+  {
+   "id": "l138",
+   "text": "I'm afraid the idea is too small for him. Should I still write?"
+  },
+  {
+   "id": "l139",
+   "text": "Would he say so if AI is the wrong tool for my problem?"
+  },
+  {
+   "id": "l140",
+   "text": "Vreau o a doua părere despre un proiect AI. E omul potrivit?"
+  },
+  {
+   "id": "l141",
+   "text": "We are not in Romania. Does that matter?"
+  },
+  {
+   "id": "l142",
+   "text": "How do I explain my problem to him if I am not technical?"
+  },
+  {
+   "id": "l143",
+   "text": "How does he decide what 'good' means for a system?"
+  },
+  {
+   "id": "l144",
+   "text": "What do I get at the end, if I work with him?"
+  },
+  {
+   "id": "l145",
+   "text": "Does he work with systems that are already built?"
+  },
+  {
+   "id": "l146",
+   "text": "Can the car price idea be used for apartments?"
+  },
+  {
+   "id": "l147",
+   "text": "What is the difference between the four cases?"
+  },
+  {
+   "id": "l148",
+   "text": "Ce pot învăța de aici dacă am o firmă mică?"
+  },
+  {
+   "id": "l149",
+   "text": "Can he set up something like you for my shop's website?"
+  },
+  {
+   "id": "l150",
+   "text": "I want to leave a message. How?"
+  }
+ ],
+ "written": "2026-12-22, after the third run, before any run of the version they test"
+}

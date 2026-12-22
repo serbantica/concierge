@@ -23,6 +23,8 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+      # Refuses to put a chat on duty that does not know the site as it is now.
+      - run: node scripts/build-knowledge.js --check
       - run: npm ci --no-audit --no-fund
       - name: Deploy with its secrets
         env:
