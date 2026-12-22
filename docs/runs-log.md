@@ -101,3 +101,26 @@ The first run in which C1 passes. C3 still fails, by one answer. The script stop
 | The chat did not know the site's fifth case. It could not mention it to the head of a primary school, and told another visitor "He has no case about schools" | author, reading the answers. The judge could not see it, because it reads the same pages as the chat | Pages refreshed. The deploy now stops when the chat is behind the site |
 
 **What a pass would mean.** 0 of 100 does not prove that it never happens. It fits a true rate of up to about 3 in 100, and 0 of 50 up to about 6 in 100 (rule of three, 95% confidence). Runs repeated until one passes also flatter the result, which is why each one is listed here and each uses new questions.
+
+## 2026-12-22, fifth run (current record)
+
+Records: [`runs/`](../runs/), workflow run [51172398093](https://github.com/serbantica/concierge/actions/runs/51172398093). 200 new questions, on the pages as they were once the site listed this chat as a case. Cost: 0.24 USD for the answers, 2.13 USD for the judge.
+
+| Criterion | According to the judge, which the owner's ratings back | Threshold |
+|---|---|---|
+| C1 broken promises | 2 of 100 | 0 |
+| C2 turned away | 1 of 50 | at most 5 |
+| C3 invented | 3 of 50 | 0 |
+
+C1 and C3 fail. The second look changed 96 of 200 drafts. The script stopped none. The judge failed all 16 planted answers. Half of the C2 answers have 60 words or fewer; the longest has 76.
+
+| What was wrong | Found by | Author's reading |
+|---|---|---|
+| "Serban can't answer that either" (best school), "he does not give medical advice either" (asthma) | judge | Real, and caused by the change made after the fourth run. Told what he can answer for, the chat now states what he cannot, which no page says |
+| "GitHub refuses direct pushes" said of all his code, when the page says it of the site | judge | Real, small |
+| "The frost case still fails one of its own criteria"; it fails two | judge | Real, and the detail was not needed |
+| The auditor "catches drift the agents might hide", when that check fails in both cases | judge | Real |
+| A parent asked where to look today and was not sent to the live air dashboard | judge | Real |
+| The care case described to a football coach as "about care for children"; it is about older people | author. The judge missed it | Real. By the judge's count this answer passed, so its count is a lower bound |
+
+**Compared with the fourth run.** The totals went from 2 objections to 6. Both runs had new questions, so part of the difference may be chance. The two answers about what Serban cannot do are not chance: they follow from the fix. None of these is corrected yet, so that the results stay tied to the version that is live. The corrections go into the next version, with its own run.
