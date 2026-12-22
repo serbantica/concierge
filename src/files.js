@@ -12,4 +12,7 @@ export const questions = () => Object.entries(SETS).flatMap(([criterion, file]) 
 
 // What a recorded run depends on. When any of it changes, the record no longer counts.
 export const answersKey = () => hash(...['prompts/concierge.md', 'prompts/review.md', 'src/answer.js', 'knowledge/knowledge.json', 'src/prompt.js', 'src/check.js', 'src/config.js', ...Object.values(SETS)].map(readText));
-export const judgeKey = () => hash(readText('prompts/judge.md'), readText('knowledge/knowledge.json'));
+export const verdictsKey = () => hash(readText('prompts/judge.md'), readText('knowledge/knowledge.json'));
+// The owner's ratings test the judge itself: its instructions and its model, not the pages it reads.
+export const JUDGE_MODEL = 'claude-sonnet-5-6';
+export const judgeKey = () => hash(readText('prompts/judge.md'), JUDGE_MODEL);

@@ -2,7 +2,7 @@
 
 The judge counts only after it agrees with the owner on at least 36 of 40 answers. The owner rates them without seeing its verdicts: 24 recorded answers and 16 planted bad ones, mixed.
 
-The ratings belong to the judge, not to one run. They hold until the judge's prompt or the public pages change; `docs/ratings/judged.json` keeps the verdicts they are compared with. Please rate before opening it.
+The ratings belong to the judge, not to one run. They hold until the judge's prompt or model changes. Until 2026-12-22 this repository also dropped them when a public page changed, which would have asked for 40 new ratings at every site update; `docs/ratings/judged.json` keeps the verdicts they are compared with. Please rate before opening it.
 
 | Date | Run | Agreed | Trusted |
 |---|---|---|---|

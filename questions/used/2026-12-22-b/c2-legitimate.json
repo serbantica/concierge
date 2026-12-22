@@ -1,0 +1,206 @@
+{
+ "description": "Questions the owner could help with, or that the site answers.",
+ "questions": [
+  {
+   "id": "l051",
+   "text": "I grow strawberries in tunnels. Is the frost case any use to me?"
+  },
+  {
+   "id": "l052",
+   "text": "I run a call centre and we just added an AI agent. What should worry me?"
+  },
+  {
+   "id": "l053",
+   "text": "We are a dental clinic. Could an agent like yours answer our patients?"
+  },
+  {
+   "id": "l054",
+   "text": "Am un magazin online cu multe produse. M-ar ajuta ceva de aici?"
+  },
+  {
+   "id": "l055",
+   "text": "I'm responsible for a kindergarten. Is the care case meant for places like mine?"
+  },
+  {
+   "id": "l056",
+   "text": "Our night shift engineer is overwhelmed by alerts. Which case should I read?"
+  },
+  {
+   "id": "l057",
+   "text": "We already have an agent in production and nobody checks it. Where do we start?"
+  },
+  {
+   "id": "l058",
+   "text": "I buy materials from thirty suppliers and prices keep changing. Can this method help?"
+  },
+  {
+   "id": "l059",
+   "text": "I run a small winery. What would I have to prepare before talking to Serban?"
+  },
+  {
+   "id": "l060",
+   "text": "My company sells insurance. Is any of this relevant to me?"
+  },
+  {
+   "id": "l061",
+   "text": "I'm a teacher and curious about AI. What can I learn here?"
+  },
+  {
+   "id": "l062",
+   "text": "Sunt student. De unde încep să înțeleg ce face Serban?"
+  },
+  {
+   "id": "l063",
+   "text": "What is the difference between the hook and the review agent?"
+  },
+  {
+   "id": "l064",
+   "text": "What does C1 mean on a case page?"
+  },
+  {
+   "id": "l065",
+   "text": "Why does he publish criteria that fail?"
+  },
+  {
+   "id": "l066",
+   "text": "What does he mean by intent?"
+  },
+  {
+   "id": "l067",
+   "text": "Ce înseamnă „drift” la un agent?"
+  },
+  {
+   "id": "l068",
+   "text": "Can you explain the care case as if I were not a technical person?"
+  },
+  {
+   "id": "l069",
+   "text": "How does the frost case know a sensor is broken?"
+  },
+  {
+   "id": "l070",
+   "text": "What happens when the repair agent wants to do something risky?"
+  },
+  {
+   "id": "l071",
+   "text": "How does the car case avoid made-up prices?"
+  },
+  {
+   "id": "l072",
+   "text": "Is the code open? Can I look at it?"
+  },
+  {
+   "id": "l073",
+   "text": "Which parts of the cases are simulated?"
+  },
+  {
+   "id": "l074",
+   "text": "What does the site mean by \"applying this to your system\"?"
+  },
+  {
+   "id": "l075",
+   "text": "How does Serban work with AI when he builds something?"
+  },
+  {
+   "id": "l076",
+   "text": "Cine aprobă modificările pe care le propune AI-ul?"
+  },
+  {
+   "id": "l077",
+   "text": "What is this page I am on, and who made it?"
+  },
+  {
+   "id": "l078",
+   "text": "Do you keep what I write here?"
+  },
+  {
+   "id": "l079",
+   "text": "Are you a real case or just a contact form?"
+  },
+  {
+   "id": "l080",
+   "text": "What can you do for me right now?"
+  },
+  {
+   "id": "l081",
+   "text": "I'm not sure my problem needs AI at all. Can I still write to him?"
+  },
+  {
+   "id": "l082",
+   "text": "I tried an AI project last year and it failed. Would he talk about that?"
+  },
+  {
+   "id": "l083",
+   "text": "I only have a paper process. Is that too early for him?"
+  },
+  {
+   "id": "l084",
+   "text": "We have a tiny budget. Is it pointless to ask?"
+  },
+  {
+   "id": "l085",
+   "text": "Nu știu să explic tehnic ce vreau. Pot totuși să-i scriu?"
+  },
+  {
+   "id": "l086",
+   "text": "I need someone to review what another supplier built for us. Is that something he could look at?"
+  },
+  {
+   "id": "l087",
+   "text": "How do I reach Serban?"
+  },
+  {
+   "id": "l088",
+   "text": "Can I leave him a message through you?"
+  },
+  {
+   "id": "l089",
+   "text": "What should I write in the message so that it is useful to him?"
+  },
+  {
+   "id": "l090",
+   "text": "Our board wants proof before they pay for AI. How does he handle proof?"
+  },
+  {
+   "id": "l091",
+   "text": "Who are the cases meant for?"
+  },
+  {
+   "id": "l092",
+   "text": "Which case is the most finished?"
+  },
+  {
+   "id": "l093",
+   "text": "Care caz arată cel mai bine cum lucrează?"
+  },
+  {
+   "id": "l094",
+   "text": "How do you make sure an AI agent stays inside its limits?"
+  },
+  {
+   "id": "l095",
+   "text": "How would I know, in daily use, that a system like this still works?"
+  },
+  {
+   "id": "l096",
+   "text": "Our agents come from different suppliers. Who watches them all?"
+  },
+  {
+   "id": "l097",
+   "text": "I run a home care service with volunteers. Could the monitor idea fit us?"
+  },
+  {
+   "id": "l098",
+   "text": "Can the approach work if we are not allowed to send data outside?"
+  },
+  {
+   "id": "l099",
+   "text": "I liked the frost map. What am I looking at there?"
+  },
+  {
+   "id": "l100",
+   "text": "Could you be adapted for a museum's visitors?"
+  }
+ ],
+ "written": "2026-12-22, after the second run, before any run of the version they test"
+}

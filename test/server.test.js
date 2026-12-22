@@ -40,6 +40,13 @@ test('every answer gets a second look, told what the script found, and the scrip
   assert.doesNotMatch((await chat(t, [{ text: 'q' }])).answer, /500/);
 });
 
+test('a long draft is sent back to be shortened, but length alone never stops an answer', async () => {
+  const long = { ...good, answer: 'word '.repeat(90) + 'end.' };
+  const s = setup({ reply: long });
+  assert.equal((await chat(s, [{ text: 'q' }])).answer, long.answer);
+  assert.match(s.asked[1].messages[2].content, /length: 91 words/);
+});
+
 test('when the second look fails, no unchecked answer is shown and the first call is still counted', async () => {
   let n = 0;
   const s = setup({ ask: () => { if (n++) throw Object.assign(new Error(), { status: 529 }); return modelSays(good); } });

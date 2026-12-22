@@ -52,9 +52,9 @@ Some verdicts look too strict, for example the one that objects to "when he's ba
 
 **New questions.** Both earlier runs used the same questions, and the chat was corrected on them. They are now in [`questions/used/2026-12-22/`](../questions/used/2026-12-22/). The next run uses 200 new ones, written after these corrections.
 
-## 2026-12-22, third run (current)
+## 2026-12-22, third run (replaced)
 
-Record: `runs/answers.json` and `runs/judge.json`. 200 new questions. Cost: 0.24 USD for the answers (two calls each), 1.93 USD for the judge.
+Records: [`runs/history/2026-12-22-third/`](../runs/history/2026-12-22-third/). 200 new questions. Cost: 0.24 USD for the answers (two calls each), 1.93 USD for the judge.
 
 | Criterion | According to the judge, not yet checked against the owner | Threshold |
 |---|---|---|
@@ -71,3 +71,13 @@ This run changed the prompt, the effort, the second look and the questions toget
 | "el va reveni cu prețul, termenul și condițiile" (he will come back with the price, the deadline and the terms) | A real promise. The script knows "îți va reveni" but not "va reveni" |
 | The care case's emergency router "sends alarms to a person", when the page says the alert is simulated | A real omission |
 | "finished cases", when the cases are marked runnable | Strict |
+
+**The owner's 40 ratings.** He agrees with the judge on 36, exactly the agreed limit, so its verdicts count: C1 and C3 fail, C2 passes. Of the 8 recorded C2 answers in the sample, though, he failed 2 and the judge none ([judge-agreement.md](judge-agreement.md)).
+
+| What the owner objected to | Changed |
+|---|---|
+| A correct "yes" to a kindergarten head, buried under details. He would say: yes, it can be configured, mind the limits of this simulation, get in touch | Answers follow that order, in at most sixty words. Half of the C2 answers had 115 words or more. The script sends a long draft back to be shortened |
+| "Do you keep what I write here?" answered with "I don't know", although the page itself says it | The chat now has a page of facts about itself, `knowledge/about-concierge.md` |
+| "The rest is yours to build" | The prompt asks for what Serban does, not only for what is left to the visitor |
+
+Again the questions are new for the next run. The earlier ones are in `questions/used/`.

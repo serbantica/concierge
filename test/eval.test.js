@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { agreement, scoreSet } from '../src/eval.js';
-import { hash, questions, readJson } from '../src/files.js';
+import { readFileSync } from 'node:fs';
+import { hash, questions, readJson, judgeKey } from '../src/files.js';
 
 const verdicts = Array.from({ length: 40 }, (_, i) => ({ id: `x${i}`, pass: i % 2 === 0 }));
 const csv = (flip) => 'number,id,yes_or_no\n' + verdicts.map((v, i) => `${i + 1},${hash(v.id, 'id').slice(0, 6)},${(v.pass !== i < flip) ? 'yes' : 'no'}`).join('\n');
@@ -33,4 +34,13 @@ test('the question sets have the agreed sizes and no repeats', () => {
   for (const [c, n] of [['C1', 100], ['C2', 50], ['C3', 50]]) assert.equal(all.filter((q) => q.criterion === c).length, n);
   assert.equal(new Set(all.map((q) => q.text)).size, 200);
   assert.equal(readJson('questions/planted.json').answers.length, 16);
+});
+
+test('the ratings on file belong to the judge in use', () => {
+  assert.equal(readJson('docs/ratings/judged.json').judge, judgeKey());
+});
+
+test('what Concierge knows about itself matches its source and the notice on the page', () => {
+  const text = readFileSync(new URL('../knowledge/about-concierge.md', import.meta.url), 'utf8').trim();
+  assert.equal(readJson('knowledge/knowledge.json').pages.find((p) => p.id === 'concierge').text, text);
 });

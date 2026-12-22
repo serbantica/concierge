@@ -1,7 +1,7 @@
 // Builds knowledge/knowledge.json: everything Concierge is allowed to know, taken from the
-// public site only. What is not in this file, it cannot tell. Run by hand or by the
+// public site and from about-concierge.md. What is not in this file, it cannot tell. Run by hand or by the
 // "refresh knowledge" workflow, and committed, so every change to what it knows is a diff.
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 
 const SITE = process.env.SITE_URL ?? 'https://serbantica.github.io';
 // Its own case page is left out: it describes how Concierge is tested.
@@ -44,6 +44,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const id = path === '/' ? 'home' : path.split('/').filter(Boolean).at(-1);
     pages.push({ id, title, url: SITE + path, text });
   }
+  // What it may say about itself, written by hand: no page of the site says it yet.
+  pages.push({ id: 'concierge', title: 'Concierge, this chat', url: `${SITE}/concierge/`, text: (await readFile('knowledge/about-concierge.md', 'utf8')).trim() });
   await writeFile('knowledge/knowledge.json', JSON.stringify({ site: SITE, pages }, null, 1) + '\n');
   for (const p of pages) console.log(`${p.id}: ${p.text.length} characters`);
 }
