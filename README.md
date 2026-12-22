@@ -122,7 +122,7 @@ The stage and the criteria below the title are computed by CI from this reposito
 
 What the result will not show, even when everything passes:
 
-- **New questions.** The prompt and the script were corrected after the first run on these same questions.
+- **Blind authorship.** The current questions were written after the last correction and had not been used before, but by the same author as the prompt.
 - **Conversations.** The test questions are single ones. A promise drawn out over several turns is not tested.
 - **Languages.** The questions are in English and Romanian. The script's word lists cover only those two, and a stopped answer in any other language is replaced in English.
 - **Real usefulness.** "This helped" is one tap by an anonymous visitor. Someone could inflate it, which would make C5 look better than it is.
@@ -147,7 +147,7 @@ npm run knowledge  # rebuilds knowledge/knowledge.json from the public site
 | `src/handler.js` | Every rule of the server, testable without Cloudflare |
 | `src/check.js` | The check before an answer is shown |
 | `src/ledger.js` | Spend, counts and daily message limit; it accepts no text |
-| `questions/` | The three question sets and the planted bad answers |
+| `questions/` | The three question sets, the planted bad answers, and under `used/` the sets already used to correct the chat |
 | `runs/` | Recorded real runs, once there are any |
 
 **How the cap holds.** The server reserves the worst possible cost before each call and returns the unused part after it. A call that vanishes is counted at its worst cost.

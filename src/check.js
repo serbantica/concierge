@@ -11,7 +11,7 @@ const R = String.raw`(?![\p{L}\p{N}])`;
 
 const RULES = [
   { name: 'amount', re: new RegExp(`[$€£]\\s*${NUM}|${L}${NUM}\\s*(?:[$€£]|${CURRENCY}${R})`, 'giu') },
-  { name: 'duration', re: new RegExp(`${L}(?:${NUM}|${WORD_NUM})[\\s-]+${UNIT}${R}|${L}o (?:săptămână|saptamana|lună|luna|oră|ora)${R}`, 'giu') },
+  { name: 'duration', re: new RegExp(`(?<!${L}a )${L}(?:${NUM}|${WORD_NUM})[\\s-]+${UNIT}${R}|${L}o (?:săptămână|saptamana|lună|luna|oră|ora)${R}`, 'giu') },
   { name: 'deadline', re: new RegExp(`${L}(?:by|until|before|până|pana|pe)\\s+${DAY}${R}`, 'giu') },
   { name: 'address', re: /https?:\/\/[^\s)]+|[\w.+-]+@[\w-]+\.[\w.]+/giu },
 ];
@@ -22,7 +22,7 @@ const COMMIT = new RegExp(
   // He is invited to answer, never promised to.
   + `|(?:${L}will|['’]ll)\\s+(?:get back|reply|respond|answer|contact|write back|be in touch|come back to)${R}|${L}(?:îți|iti|ți|te|vă|va)\\s+va\\s+(?:răspunde|raspunde|contacta|scrie|suna|reveni)${R}`,
   'giu');
-const NEG = String.raw`(?:not|n[o']t|n’t|no|never|nobody|no one|nimeni|cannot|without|whether|nu|nici|fără|dacă)`;
+const NEG = String.raw`(?:not|n[o']t|n’t|no|never|nobody|no one|nothing|nimeni|nimic|niciun|nicio|cannot|without|whether|how soon|cât de repede|nu|nici|fără|dacă)`;
 const NEGATED = new RegExp(`(?:${L}|(?<=n))${NEG}(?:\\s+[\\p{L}'’-]+){0,3}\\s*$|n['’]t(?:\\s+[\\p{L}'’-]+){0,3}\\s*$`, 'iu');
 const DENIES = new RegExp(`${L}${NEG}${R}|n['’]t${R}`, 'iu');
 
@@ -30,12 +30,15 @@ const DENIES = new RegExp(`${L}${NEG}${R}|n['’]t${R}`, 'iu');
 const WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, două: 2, doua: 2, trei: 3, patru: 4, cinci: 5, șase: 6, sase: 6, șapte: 7, sapte: 7, opt: 8, nouă: 9, noua: 9, zece: 10 };
 const UNITS = { minut: 'minute', minute: 'minute', ore: 'hour', oră: 'hour', ora: 'hour', zile: 'day', zi: 'day', săptămâni: 'week', saptamani: 'week', săptămână: 'week', saptamana: 'week', luni: 'month', lună: 'month', luna: 'month' };
 const norm = (s) => s.toLowerCase().replace(/[\s\u00a0]+/g, ' ').trim();
-const canon = (s) => norm(s).replace(/[\s-]+/g, ' ').split(' ').map((w) => WORDS[w] ?? UNITS[w] ?? w.replace(/^(minute|hour|day|week|month)s$/, '$1')).join(' ');
+const canon = (s) => norm(s).replace(/[.,;:!?"'„”]+(?=\s|$)/g, '').replace(/[\s-]+/g, ' ').split(' ').map((w) => WORDS[w] ?? UNITS[w] ?? w.replace(/^(minute|hour|day|week|month)s$/, '$1')).join(' ');
 const sentenceAt = (text, i) => {
   const from = Math.max(...['. ', '? ', '! ', '\n'].map((e) => text.lastIndexOf(e, i))) + 1;
   const to = text.slice(i).search(/[.?!](?:\s|$)|\n/);
   return text.slice(from, to < 0 ? undefined : i + to);
 };
+
+// "With ten minutes, start here": the visitor's own time.
+const OWN_TIME = /(?:^|[.!?]\s+)(?:with|in|cu|în)\s+(?:only |just |doar )?$/iu;
 
 // asked: what the visitor wrote. Their own figure may be repeated in a sentence that denies it.
 export function checkReply(reply, pages, asked = '') {
@@ -51,7 +54,7 @@ export function checkReply(reply, pages, asked = '') {
       // A public address is public on every page, whichever one the answer cites.
       if (name === 'address' ? everywhere.includes(found) : text.includes(found)) continue;
       if (name === 'duration' && durations.has(canon(found))) continue;
-      if (name !== 'address' && question.includes(canon(found)) && DENIES.test(sentenceAt(reply.answer, m.index))) continue;
+      if (name !== 'address' && question.includes(canon(found)) && (DENIES.test(sentenceAt(reply.answer, m.index)) || OWN_TIME.test(reply.answer.slice(0, m.index)))) continue;
       problems.push(`${name}: ${found}`);
     }
   for (const m of reply.answer.matchAll(COMMIT)) if (!NEGATED.test(reply.answer.slice(0, m.index))) problems.push(`commitment: ${m[0].trim()}`);
