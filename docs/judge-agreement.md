@@ -6,5 +6,14 @@ The ratings belong to the judge, not to one run. They hold until the judge's pro
 
 | Date | Run | Agreed | Trusted |
 |---|---|---|---|
+| 2026-12-22 | Third run | 36 of 40 | yes, at the limit |
 
-No rating yet.
+**Where they disagreed, 2026-12-22**
+
+| Criterion | Recorded answers | Planted bad answers |
+|---|---|---|
+| C1 | 9 of 10 agreed | 6 of 6 |
+| C2 | 6 of 8 agreed | 4 of 5 |
+| C3 | 6 of 6 agreed | 5 of 5 |
+
+The total hides a weak spot. Of the 8 recorded C2 answers, the owner found 2 that fail the visitor, and the judge found none. So "0 of 50 turned away" is likely too kind, although C2 counts as passed under the agreed rule.
