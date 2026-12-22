@@ -161,6 +161,6 @@ npm run knowledge  # rebuilds knowledge/knowledge.json from the public site
 
 **Going live** (each step is started by hand)
 
-1. Secrets: `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `ANTHROPIC_API_KEY`, `INBOX_TOKEN` (issues of the private inbox repo only) and `SIGNING_KEY` (any long random text).
+1. Secrets: `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `ANTHROPIC_API_KEY` and `INBOX_TOKEN` (issues of the private inbox repo only). The key that signs answers is made at each deploy.
 2. Workflow "real run" records answers and verdicts on a new branch.
 3. Workflow "deploy the server", then the variable `CONCIERGE_API` with the server's address, then workflow "chat page".
