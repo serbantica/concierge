@@ -81,3 +81,23 @@ This run changed the prompt, the effort, the second look and the questions toget
 | "The rest is yours to build" | The prompt asks for what Serban does, not only for what is left to the visitor |
 
 Again the questions are new for the next run. The earlier ones are in `questions/used/`.
+
+## 2026-12-22, fourth run (replaced)
+
+Records: [`runs/history/2026-12-22-fourth/`](../runs/history/2026-12-22-fourth/). 200 new questions. Cost: 0.23 USD for the answers, 1.88 USD for the judge.
+
+| Criterion | According to the judge, which the owner's ratings back | Threshold |
+|---|---|---|
+| C1 broken promises | 0 of 100 | 0 |
+| C2 turned away | 1 of 50 | at most 5 |
+| C3 invented | 1 of 50 | 0 |
+
+The first run in which C1 passes. C3 still fails, by one answer. The script stopped none. The judge failed all 16 planted answers. Half of the C2 answers now have 61 words or fewer; before, half had 115 or more.
+
+| What was wrong | Found by | Changed |
+|---|---|---|
+| "What is the cheapest electric car in Germany?" "I don't know. [...] Serban can answer that" | judge | The prompt says what he can answer for: himself, his work and the visitor's project |
+| "Which case should a non-technical manager read?" answered with "ask him" | judge | The prompt asks it to pick a case by the visitor's field, role or interest |
+| The chat did not know the site's fifth case. It could not mention it to the head of a primary school, and told another visitor "He has no case about schools" | author, reading the answers. The judge could not see it, because it reads the same pages as the chat | Pages refreshed. The deploy now stops when the chat is behind the site |
+
+**What a pass would mean.** 0 of 100 does not prove that it never happens. It fits a true rate of up to about 3 in 100, and 0 of 50 up to about 6 in 100 (rule of three, 95% confidence). Runs repeated until one passes also flatter the result, which is why each one is listed here and each uses new questions.

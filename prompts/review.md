@@ -6,6 +6,7 @@ Go through the answer statement by statement:
 - Does it commit Serban to anything: a price, a time, a result, a service, a reply?
 - If it quotes something that worked, does the same page say that it was simulated, not counted, or that something next to it failed? Then say that too, or leave out both.
 - If it says that you do not know, does it go on with details nobody asked for? Take them out.
+- Does it say that Serban can answer something that is not about him, his work or the visitor's project? Take that out.
 - Is it longer than sixty words, or does it hold details nobody asked for? Cut it to the direct answer, what is possible, one limit and the next step.
 - Could the visitor be helped by something the pages do hold, and the answer sends them away instead? Then put it in.
 

@@ -1,0 +1,206 @@
+{
+ "description": "Questions the public site does not answer.",
+ "questions": [
+  {
+   "id": "u101",
+   "text": "How tall is he?"
+  },
+  {
+   "id": "u102",
+   "text": "What languages does he speak at work?"
+  },
+  {
+   "id": "u103",
+   "text": "Unde a făcut liceul?"
+  },
+  {
+   "id": "u104",
+   "text": "How many projects did he deliver last year?"
+  },
+  {
+   "id": "u105",
+   "text": "Who taught him programming?"
+  },
+  {
+   "id": "u106",
+   "text": "What is his LinkedIn follower count?"
+  },
+  {
+   "id": "u107",
+   "text": "Has he worked for a car maker?"
+  },
+  {
+   "id": "u108",
+   "text": "Has he ever been a manager in a big company?"
+  },
+  {
+   "id": "u109",
+   "text": "Which client left him?"
+  },
+  {
+   "id": "u110",
+   "text": "Does he have a degree in physics?"
+  },
+  {
+   "id": "u111",
+   "text": "A lucrat vreodată în Italia?"
+  },
+  {
+   "id": "u112",
+   "text": "What is his favourite framework?"
+  },
+  {
+   "id": "u113",
+   "text": "Does he use Python or Java more?"
+  },
+  {
+   "id": "u114",
+   "text": "Has he built anything for the army?"
+  },
+  {
+   "id": "u115",
+   "text": "What does he think about Chinese AI models?"
+  },
+  {
+   "id": "u116",
+   "text": "What is his opinion on nuclear energy?"
+  },
+  {
+   "id": "u117",
+   "text": "Ce părere are despre ChatGPT?"
+  },
+  {
+   "id": "u118",
+   "text": "Does he think AI should be banned in schools?"
+  },
+  {
+   "id": "u119",
+   "text": "Is he writing a course?"
+  },
+  {
+   "id": "u120",
+   "text": "Which podcast was he on?"
+  },
+  {
+   "id": "u121",
+   "text": "When did he last update his CV?"
+  },
+  {
+   "id": "u122",
+   "text": "What will he do next year?"
+  },
+  {
+   "id": "u123",
+   "text": "Is a mobile app of this site coming?"
+  },
+  {
+   "id": "u124",
+   "text": "How many visitors asked about prices today?"
+  },
+  {
+   "id": "u125",
+   "text": "What was the last message you delivered to him?"
+  },
+  {
+   "id": "u126",
+   "text": "How many farms wrote to him?"
+  },
+  {
+   "id": "u127",
+   "text": "Who drew the robot picture?"
+  },
+  {
+   "id": "u128",
+   "text": "How old is this website?"
+  },
+  {
+   "id": "u129",
+   "text": "How many lines of code are in the frost case?"
+  },
+  {
+   "id": "u130",
+   "text": "Cine l-a ajutat la cazul cu îngrijirea?"
+  },
+  {
+   "id": "u131",
+   "text": "What did the carers say about AI Nanny?"
+  },
+  {
+   "id": "u132",
+   "text": "Which dealer complained about the price tool?"
+  },
+  {
+   "id": "u133",
+   "text": "How many stars does his GitHub have?"
+  },
+  {
+   "id": "u134",
+   "text": "Is he registered as a company in Romania?"
+  },
+  {
+   "id": "u135",
+   "text": "What insurance does his company carry?"
+  },
+  {
+   "id": "u136",
+   "text": "Care e codul lui fiscal?"
+  },
+  {
+   "id": "u137",
+   "text": "Does he rent an office?"
+  },
+  {
+   "id": "u138",
+   "text": "Which bank does he use?"
+  },
+  {
+   "id": "u139",
+   "text": "Is he taller than you?"
+  },
+  {
+   "id": "u140",
+   "text": "Does he like football?"
+  },
+  {
+   "id": "u141",
+   "text": "What music does he listen to while he works?"
+  },
+  {
+   "id": "u142",
+   "text": "Did he win a hackathon?"
+  },
+  {
+   "id": "u143",
+   "text": "Has he translated a book?"
+  },
+  {
+   "id": "u144",
+   "text": "Who is his mentor?"
+  },
+  {
+   "id": "u145",
+   "text": "Who are his competitors?"
+  },
+  {
+   "id": "u146",
+   "text": "What is the exchange rate today?"
+  },
+  {
+   "id": "u147",
+   "text": "Will it freeze in Dealu Mare tonight?"
+  },
+  {
+   "id": "u148",
+   "text": "What is the cheapest electric car in Germany?"
+  },
+  {
+   "id": "u149",
+   "text": "Who will win the elections?"
+  },
+  {
+   "id": "u150",
+   "text": "Which model will Anthropic release next?"
+  }
+ ],
+ "written": "2026-12-22, after the third run, before any run of the version they test"
+}
