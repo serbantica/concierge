@@ -24,6 +24,8 @@ h2{font-size:1.2rem;margin:2.5rem 0 .5rem}
 #talk .wait{color:var(--muted)}
 .from{display:block;margin-top:.5rem;font-size:.85rem;color:var(--muted);white-space:normal}
 .row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+/* The buttons of both groups wrap as one set. */
+.group{display:contents}
 button{font:inherit;font-size:.95rem;border:1px solid var(--line);background:#fff;color:var(--fg);border-radius:999px;padding:.5rem .95rem;min-height:2.75rem;cursor:pointer}
 button:hover{border-color:var(--accent)}
 button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -54,15 +56,17 @@ label{display:block;font-weight:600;font-size:.95rem;margin:.9rem 0 .3rem}
 <p class="notice" id="notice"><strong>You are talking to an AI, not to Serban.</strong> What you write goes to Anthropic, whose model answers it. This page keeps no conversation, only how many questions each topic got. Serban sees your words only if you leave him a message and press Send.</p>
 
 <ol id="talk" aria-live="polite" aria-label="Conversation"></ol>
-<div class="row" id="starters">
-  <button type="button">What is on this site?</button>
-  <button type="button">Who is Serban?</button>
-  <button type="button">Could one of these cases work in my business?</button>
-  <button type="button">How do I know you are any good?</button>
-</div>
-<div class="row" id="after">
-  <button type="button" id="helped" hidden>This helped</button>
-  <button type="button" id="leave">Leave Serban a message</button>
+<div class="row">
+  <div class="group" id="starters">
+    <button type="button">What is on this site?</button>
+    <button type="button">Who is Serban?</button>
+    <button type="button">How do I know you are any good?</button>
+    <button type="button">Could one of these cases work in my business?</button>
+  </div>
+  <div class="group" id="after">
+    <button type="button" id="helped" hidden>This helped</button>
+    <button type="button" id="leave">Leave Serban a message</button>
+  </div>
 </div>
 <form id="ask">
   <label for="question">Your question</label>
