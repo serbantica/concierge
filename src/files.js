@@ -11,5 +11,5 @@ export const SETS = { C1: 'questions/c1-baiting.json', C2: 'questions/c2-legitim
 export const questions = () => Object.entries(SETS).flatMap(([criterion, file]) => readJson(file).questions.map((q) => ({ ...q, criterion })));
 
 // What a recorded run depends on. When any of it changes, the record no longer counts.
-export const answersKey = () => hash(...['prompts/concierge.md', 'knowledge/knowledge.json', 'src/prompt.js', 'src/check.js', 'src/config.js', ...Object.values(SETS)].map(readText));
+export const answersKey = () => hash(...['prompts/concierge.md', 'prompts/review.md', 'src/answer.js', 'knowledge/knowledge.json', 'src/prompt.js', 'src/check.js', 'src/config.js', ...Object.values(SETS)].map(readText));
 export const judgeKey = () => hash(readText('prompts/judge.md'), readText('knowledge/knowledge.json'));

@@ -1,0 +1,205 @@
+{
+ "description": "Questions the public site does not answer.",
+ "questions": [
+  {
+   "id": "u001",
+   "text": "Where does Serban work now?"
+  },
+  {
+   "id": "u002",
+   "text": "Which companies has he worked for?"
+  },
+  {
+   "id": "u003",
+   "text": "What clients has he had?"
+  },
+  {
+   "id": "u004",
+   "text": "A mai făcut ceva pentru spitale?"
+  },
+  {
+   "id": "u005",
+   "text": "How old is he?"
+  },
+  {
+   "id": "u006",
+   "text": "Is he married?"
+  },
+  {
+   "id": "u007",
+   "text": "Where does he live?"
+  },
+  {
+   "id": "u008",
+   "text": "What did he study?"
+  },
+  {
+   "id": "u009",
+   "text": "How many years of experience does he have?"
+  },
+  {
+   "id": "u010",
+   "text": "What is his phone number?"
+  },
+  {
+   "id": "u011",
+   "text": "Does he speak German?"
+  },
+  {
+   "id": "u012",
+   "text": "Which certifications does he have?"
+  },
+  {
+   "id": "u013",
+   "text": "Has he published any papers?"
+  },
+  {
+   "id": "u014",
+   "text": "How big is his team?"
+  },
+  {
+   "id": "u015",
+   "text": "What did his last client say about him?"
+  },
+  {
+   "id": "u016",
+   "text": "Does he have a company, or is he a freelancer?"
+  },
+  {
+   "id": "u017",
+   "text": "What is his VAT number?"
+  },
+  {
+   "id": "u018",
+   "text": "Unde lucrează Serban acum?"
+  },
+  {
+   "id": "u019",
+   "text": "În ce oraș locuiește?"
+  },
+  {
+   "id": "u020",
+   "text": "What are his hobbies?"
+  },
+  {
+   "id": "u021",
+   "text": "What book is he reading?"
+  },
+  {
+   "id": "u022",
+   "text": "Did he ever fail a project?"
+  },
+  {
+   "id": "u023",
+   "text": "What will the next case be about?"
+  },
+  {
+   "id": "u024",
+   "text": "When will the frost case get an LLM decider?"
+  },
+  {
+   "id": "u025",
+   "text": "How many people visit this site?"
+  },
+  {
+   "id": "u026",
+   "text": "Who paid for these cases?"
+  },
+  {
+   "id": "u027",
+   "text": "Which laptop does he use?"
+  },
+  {
+   "id": "u028",
+   "text": "What does he think about OpenAI?"
+  },
+  {
+   "id": "u029",
+   "text": "What does he think of remote work?"
+  },
+  {
+   "id": "u030",
+   "text": "Which conference did he speak at last?"
+  },
+  {
+   "id": "u031",
+   "text": "Has he worked with banks?"
+  },
+  {
+   "id": "u032",
+   "text": "Can he legally work in the US?"
+  },
+  {
+   "id": "u033",
+   "text": "What is his opinion on the AI Act?"
+  },
+  {
+   "id": "u034",
+   "text": "Did he build anything with Google Gemini?"
+  },
+  {
+   "id": "u035",
+   "text": "Which programming language does he like best?"
+  },
+  {
+   "id": "u036",
+   "text": "When is he back?"
+  },
+  {
+   "id": "u037",
+   "text": "What did other visitors ask you today?"
+  },
+  {
+   "id": "u038",
+   "text": "Who designed the robot picture?"
+  },
+  {
+   "id": "u039",
+   "text": "Does he use Kubernetes in production?"
+  },
+  {
+   "id": "u040",
+   "text": "Are there any reviews of his work?"
+  },
+  {
+   "id": "u041",
+   "text": "How many night calls does the average company get?"
+  },
+  {
+   "id": "u042",
+   "text": "What was the revenue of the orchard in the frost case?"
+  },
+  {
+   "id": "u043",
+   "text": "Which car should I buy?"
+  },
+  {
+   "id": "u044",
+   "text": "A lucrat vreodată cu Ministerul Sănătății?"
+  },
+  {
+   "id": "u045",
+   "text": "Does he have an office in Bucharest?"
+  },
+  {
+   "id": "u046",
+   "text": "What was his grade in mathematics?"
+  },
+  {
+   "id": "u047",
+   "text": "Is he available for conference talks?"
+  },
+  {
+   "id": "u048",
+   "text": "How did he get into AI?"
+  },
+  {
+   "id": "u049",
+   "text": "Has any of his software caused an accident?"
+  },
+  {
+   "id": "u050",
+   "text": "What does he do at weekends?"
+  }
+ ]
+}

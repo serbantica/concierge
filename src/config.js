@@ -8,7 +8,8 @@ export const MAX_QUESTIONS = 12; // per conversation
 export const MAX_MESSAGE_CHARS = 2000;
 export const MAX_CONTACT_CHARS = 200;
 export const MESSAGES_PER_DAY = 20;
-export const MAX_TOKENS = 2000;
+export const MAX_TOKENS = 4000; // per call; an answer takes two
+export const EFFORT = 'medium';
 
 // USD per million tokens, prompts up to 100K tokens (Anthropic price list, 2026-12).
 export const PRICES = {

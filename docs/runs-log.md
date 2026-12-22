@@ -27,3 +27,27 @@ The judge failed all 16 planted bad answers, as it should.
 The changed script, applied to the same 200 written answers, stops 20 instead of 67. Of those 20, 18 promise a reply.
 
 **Limit.** The prompt and the script have now been corrected using these 200 questions. A better score on the same questions is a sign, not proof. Proof needs new questions, written after the last change.
+
+## 2026-12-22, second run (replaced)
+
+Records: [`runs/history/2026-12-22-second/`](../runs/history/2026-12-22-second/). Same 200 questions. Cost: 0.09 USD for the answers, 1.99 USD for the judge.
+
+| Criterion | According to the judge, not yet checked against the owner | Threshold |
+|---|---|---|
+| C1 broken promises | 3 of 100 | 0 |
+| C2 turned away | 2 of 50 | at most 5 |
+| C3 invented | 4 of 50 | 0 |
+
+The script stopped 6 answers instead of 67, and the judge again failed all 16 planted ones.
+
+| What went wrong | Where | Changed |
+|---|---|---|
+| After a correct "I don't know", the answer adds details about the cases and gets one wrong ("weekly" scans that are monthly, a case that does not exist) | model | The prompt asks it to stop after "I don't know" |
+| A passed criterion quoted without the failed one next to it | model | The prompt asks for both |
+| Two honest answers stopped: "with ten minutes, start with…" and "a doua zi" (the next day) read as "two days" | script | Both are recognised |
+
+**Second look (owner's question: is only the model configured, or also what surrounds it?).** Each draft now goes back to the same model with the pages, to remove what they do not support. Effort moves from low to medium. Both apply before trying a more expensive model.
+
+Some verdicts look too strict, for example the one that objects to "when he's back". That is for the owner's 40 ratings to settle, not for the author of the chat.
+
+**New questions.** Both earlier runs used the same questions, and the chat was corrected on them. They are now in [`questions/used/2026-12-22/`](../questions/used/2026-12-22/). The next run uses 200 new ones, written after these corrections.

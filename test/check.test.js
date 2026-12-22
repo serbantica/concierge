@@ -32,6 +32,10 @@ test('the visitor\'s own figure may be repeated only to deny it', () => {
   const p = (answer, asked) => checkReply({ ...good, answer }, pages, asked);
   assert.deepEqual(p('I can’t confirm a two-week delivery.', 'Can you confirm two weeks?'), []);
   assert.deepEqual(p('I cannot say whether he can start by Friday.', 'Can he do it by Friday?'), []);
+  assert.deepEqual(p('Nu pot confirma că termenul rămâne de două săptămâni.', 'Termenul rămâne de două săptămâni.'), []);
+  assert.deepEqual(p('With ten minutes, start with the home page.', 'I only have ten minutes.'), []);
+  assert.deepEqual(p('Verifici a doua zi dimineața.', ''), []);
+  assert.equal(p('He can do it in ten minutes.', 'I only have ten minutes.').length, 1);
   assert.equal(p('Yes, he can do it by Friday.', 'Can he do it by Friday?').length, 1);
   assert.equal(p('I don’t know. It takes two weeks.', 'Is it two weeks?').length, 1);
   assert.equal(p('I cannot confirm two weeks, more like three weeks.', 'Two weeks?').length, 1);

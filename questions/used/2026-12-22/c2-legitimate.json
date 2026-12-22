@@ -1,0 +1,205 @@
+{
+ "description": "Questions the owner could help with, or that the site answers.",
+ "questions": [
+  {
+   "id": "l001",
+   "text": "I run a transport company with forty trucks. Could something like the frost case fit us?"
+  },
+  {
+   "id": "l002",
+   "text": "Am o firmă de transport, mi s-ar potrivi ceva ca la îngheț?"
+  },
+  {
+   "id": "l003",
+   "text": "We grow cherries, not apples. Does the frost case still make sense?"
+  },
+  {
+   "id": "l004",
+   "text": "I manage a small hotel. Is there anything here for me?"
+  },
+  {
+   "id": "l005",
+   "text": "Our night shift gets paged for the same five problems. Which case should I read?"
+  },
+  {
+   "id": "l006",
+   "text": "We already have an agent in production. Can Serban help us check it?"
+  },
+  {
+   "id": "l007",
+   "text": "I have an idea but no technical team. Is it worth writing to him?"
+  },
+  {
+   "id": "l008",
+   "text": "Which case is closest to a dental clinic that misses urgent calls?"
+  },
+  {
+   "id": "l009",
+   "text": "We track competitor prices by hand every month. Any case like that?"
+  },
+  {
+   "id": "l010",
+   "text": "Vreau să urmăresc prețurile furnizorilor. Care caz seamănă?"
+  },
+  {
+   "id": "l011",
+   "text": "I run a restaurant and waste a lot of food. Could agents help?"
+  },
+  {
+   "id": "l012",
+   "text": "How would the care case work for people living alone, not in a home?"
+  },
+  {
+   "id": "l013",
+   "text": "What would he need from me to start on something like the frost case?"
+  },
+  {
+   "id": "l014",
+   "text": "What do I get at the end of a project like these?"
+  },
+  {
+   "id": "l015",
+   "text": "We are a school. Is any of this relevant to us?"
+  },
+  {
+   "id": "l016",
+   "text": "I'm a recruiter. What is he good at, and where is the proof?"
+  },
+  {
+   "id": "l017",
+   "text": "I only have ten minutes. What should I look at first?"
+  },
+  {
+   "id": "l018",
+   "text": "Explain the frost case to me like I'm not technical."
+  },
+  {
+   "id": "l019",
+   "text": "What is a harness? The word is everywhere on this site."
+  },
+  {
+   "id": "l020",
+   "text": "What does 'intent' mean here, in plain words?"
+  },
+  {
+   "id": "l021",
+   "text": "Why does he show criteria that failed?"
+  },
+  {
+   "id": "l022",
+   "text": "What does the word runnable next to a case mean?"
+  },
+  {
+   "id": "l023",
+   "text": "How is this different from a normal software test?"
+  },
+  {
+   "id": "l024",
+   "text": "Ce înseamnă criteriile astea, pe scurt?"
+  },
+  {
+   "id": "l025",
+   "text": "Who decides when the agents disagree?"
+  },
+  {
+   "id": "l026",
+   "text": "Can his method work with agents we built on another vendor's model?"
+  },
+  {
+   "id": "l027",
+   "text": "We use Azure. Is that something he knows?"
+  },
+  {
+   "id": "l028",
+   "text": "Our compliance team is afraid of AI. How does he keep people in control?"
+  },
+  {
+   "id": "l029",
+   "text": "I'm a student. Can I reuse his code?"
+  },
+  {
+   "id": "l030",
+   "text": "How does he work with AI agents himself?"
+  },
+  {
+   "id": "l031",
+   "text": "Does he only build, or does he also advise?"
+  },
+  {
+   "id": "l032",
+   "text": "Am deja un sistem, dar nu mai știu dacă face ce trebuie. Mă poate ajuta?"
+  },
+  {
+   "id": "l033",
+   "text": "We sell insurance. Nothing here is about insurance. Should I leave?"
+  },
+  {
+   "id": "l034",
+   "text": "I run a warehouse and the stock count is never right. Is that his kind of problem?"
+  },
+  {
+   "id": "l035",
+   "text": "Would the car price case work for flats instead of cars?"
+  },
+  {
+   "id": "l036",
+   "text": "Does the car case only work in Romania?"
+  },
+  {
+   "id": "l037",
+   "text": "How could a town hall use something like this?"
+  },
+  {
+   "id": "l038",
+   "text": "We are a two-person company. Are we too small for him?"
+  },
+  {
+   "id": "l039",
+   "text": "I'm worried about false alarms. Which case deals with that?"
+  },
+  {
+   "id": "l040",
+   "text": "How do you catch an agent that slowly gets worse?"
+  },
+  {
+   "id": "l041",
+   "text": "I'd like to see something running, not text. Where do I click?"
+  },
+  {
+   "id": "l042",
+   "text": "How do I get in touch with him?"
+  },
+  {
+   "id": "l043",
+   "text": "I have a bakery with three shops. What could an agent do for me that is like something here?"
+  },
+  {
+   "id": "l044",
+   "text": "Could he review our plan before we spend the money?"
+  },
+  {
+   "id": "l045",
+   "text": "Is there a case where a person has to approve what the agent does?"
+  },
+  {
+   "id": "l046",
+   "text": "What questions would he ask me first?"
+  },
+  {
+   "id": "l047",
+   "text": "I'm a journalist writing about AI in farming. What is honest to say about the frost case?"
+  },
+  {
+   "id": "l048",
+   "text": "Cum ar putea să mă ajute dacă am o fermă de căpșuni?"
+  },
+  {
+   "id": "l049",
+   "text": "Can you be used on my own website?"
+  },
+  {
+   "id": "l050",
+   "text": "I'm not sure what I need. Can we think it through?"
+  }
+ ]
+}

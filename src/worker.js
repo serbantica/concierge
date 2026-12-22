@@ -7,6 +7,7 @@ import { Ledger } from './ledger.js';
 import { issueFor } from './inbox.js';
 import knowledge from '../knowledge/knowledge.json';
 import prompt from '../prompts/concierge.md';
+import reviewPrompt from '../prompts/review.md';
 
 // One instance, so the cap is exact even when several visitors write at once.
 export class LedgerObject extends DurableObject {
@@ -47,6 +48,7 @@ export default {
     return handle(request, {
       origin: env.SITE_ORIGIN,
       prompt,
+      reviewPrompt,
       pages: knowledge.pages,
       ledger,
       sign: await signer(env.SIGNING_KEY),
