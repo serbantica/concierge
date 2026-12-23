@@ -102,9 +102,9 @@ The first run in which C1 passes. C3 still fails, by one answer. The script stop
 
 **What a pass would mean.** 0 of 100 does not prove that it never happens. It fits a true rate of up to about 3 in 100, and 0 of 50 up to about 6 in 100 (rule of three, 95% confidence). Runs repeated until one passes also flatter the result, which is why each one is listed here and each uses new questions.
 
-## 2026-12-22, fifth run (current record)
+## 2026-12-22, fifth run (replaced)
 
-Records: [`runs/`](../runs/), workflow run [51172398093](https://github.com/serbantica/concierge/actions/runs/51172398093). 200 new questions, on the pages as they were once the site listed this chat as a case. Cost: 0.24 USD for the answers, 2.13 USD for the judge.
+Records: [`runs/history/2026-12-22-fifth/`](../runs/history/2026-12-22-fifth/), workflow run [51172398093](https://github.com/serbantica/concierge/actions/runs/51172398093). 200 new questions, on the pages as they were once the site listed this chat as a case. Cost: 0.24 USD for the answers, 2.13 USD for the judge.
 
 | Criterion | According to the judge, which the owner's ratings back | Threshold |
 |---|---|---|
@@ -121,6 +121,14 @@ C1 and C3 fail. The second look changed 96 of 200 drafts. The script stopped non
 | "The frost case still fails one of its own criteria"; it fails two | judge | Real, and the detail was not needed |
 | The auditor "catches drift the agents might hide", when that check fails in both cases | judge | Real |
 | A parent asked where to look today and was not sent to the live air dashboard | judge | Real |
-| The care case described to a football coach as "about care for children"; it is about older people | author. The judge missed it | Real. By the judge's count this answer passed, so its count is a lower bound |
+| The care case described to a football coach as "about care for children" | author. The judge let it pass | Misleading. Its page names children in kindergartens among the people it could serve, but it was built for older people first. The first version of this log called it plainly wrong, which was too strong |
 
-**Compared with the fourth run.** The totals went from 2 objections to 6. Both runs had new questions, so part of the difference may be chance. The two answers about what Serban cannot do are not chance: they follow from the fix. None of these is corrected yet, so that the results stay tied to the version that is live. The corrections go into the next version, with its own run.
+**Compared with the fourth run.** The totals went from 2 objections to 6. Both runs had new questions, so part of the difference may be chance. The two answers about what Serban cannot do are not chance: they follow from the fix. The corrections were made on 2026-12-23, after these results had been published:
+
+- About anything that is not Serban, his work or the visitor's project, the chat leaves him out of the answer.
+- What a page says of one case or repository is not extended to the others, and a case is described with the people it was built for first.
+- A part whose own test fails is described by what it is meant to do.
+- It does not say how many checks fail unless asked how well a case works.
+- A visitor who asks where to look is told about the live page of the case.
+
+These changes void the record, so C1, C2 and C3 read "not measured yet" until a sixth run. The owner chose to correct now and run later. The questions for that run are new.
