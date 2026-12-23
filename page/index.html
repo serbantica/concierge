@@ -53,7 +53,7 @@ label{display:block;font-weight:600;font-size:.95rem;margin:.9rem 0 .3rem}
   <div><h1><span class="ai">Concierge</span></h1><p>Serban just stepped out. I can show you around.</p></div>
 </header>
 
-<p class="notice" id="notice"><strong>You are talking to an AI, not to Serban.</strong> What you write goes to Anthropic, whose model answers it. This page keeps no conversation, only how many questions each topic got. Serban sees your words only if you leave him a message and press Send.</p>
+<p class="notice" id="notice"><strong>You are talking to an AI, not to Serban.</strong> What you write goes to Anthropic, whose model answers it. This page keeps no conversation, only how many questions each topic got. Serban sees your words only if you leave him a message and press Send. Cloudflare counts visits to this page, without cookies.</p>
 
 <ol id="talk" aria-live="polite" aria-label="Conversation"></ol>
 <div class="row">
@@ -166,5 +166,7 @@ if(open)fetch(API+'/stats').then(r=>r.json()).then(s=>{
 }).catch(()=>{});
 })();
 </script>
+<!-- Visit counter, the same one as on the main site. The token is public by design. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "__TOKEN__"}'></script>
 </body>
 </html>
