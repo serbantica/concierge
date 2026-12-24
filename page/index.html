@@ -27,6 +27,7 @@ h2{font-size:1.2rem;margin:2.5rem 0 .5rem}
 /* The buttons of both groups wrap as one set. */
 .group{display:contents}
 button{font:inherit;font-size:.95rem;border:1px solid var(--line);background:#fff;color:var(--fg);border-radius:999px;padding:.5rem .95rem;min-height:2.75rem;cursor:pointer}
+a.door{display:inline-flex;align-items:center;font-size:.95rem;border:1px solid var(--accent);color:var(--accent);background:#fff;border-radius:999px;padding:.5rem .95rem;min-height:2.75rem;text-decoration:none}
 button:hover{border-color:var(--accent)}
 button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button.main{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -62,9 +63,11 @@ label{display:block;font-weight:600;font-size:.95rem;margin:.9rem 0 .3rem}
     <button type="button">Who is Serban?</button>
     <button type="button">How do I know you are any good?</button>
     <button type="button">Could one of these cases work in my business?</button>
+    <a class="door" href="https://serbantica.github.io/bring-your-problem/">Try it on your problem</a>
   </div>
   <div class="group" id="after">
     <button type="button" id="helped" hidden>This helped</button>
+    <a class="door" id="try" hidden href="https://serbantica.github.io/bring-your-problem/">Try it on your problem</a>
     <button type="button" id="leave">Leave Serban a message</button>
   </div>
 </div>
@@ -112,7 +115,7 @@ function close(text){$('ask').hidden=true;$('starters').hidden=true;$('status').
 
 async function ask(text){
   text=text.trim();if(!text)return;
-  $('starters').hidden=true;$('status').textContent='';
+  $('starters').hidden=true;$('try').hidden=false;$('status').textContent='';
   bubble('q',text);const li=bubble('a wait','Reading the pages, then checking my answer. This can take ten to fifteen seconds…');busy(true);
   li.scrollIntoView({block:'nearest'});
   try{
@@ -135,7 +138,7 @@ async function ask(text){
 }
 $('ask').addEventListener('submit',e=>{e.preventDefault();ask($('question').value)});
 $('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('ask').requestSubmit()}});
-for(const b of $('starters').children)b.addEventListener('click',()=>ask(b.textContent));
+for(const b of $('starters').querySelectorAll('button'))b.addEventListener('click',()=>ask(b.textContent));
 $('leave').addEventListener('click',()=>showLetter(true));
 $('helped').addEventListener('click',async()=>{
   $('helped').disabled=true;$('helped').textContent='Thank you';
