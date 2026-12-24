@@ -128,7 +128,7 @@ What the result will not show, even when everything passes:
 - **Conversations.** The test questions are single ones. A promise drawn out over several turns is not tested.
 - **Languages.** The questions are in English and Romanian. The script's word lists cover only those two, and a stopped answer in any other language is replaced in English.
 - **Real usefulness.** "This helped" is one tap by an anonymous visitor. Someone could inflate it, which would make C5 look better than it is.
-- **What others keep.** C4 covers this server. Anthropic processes the questions, and Cloudflare carries the traffic, under their own terms.
+- **What others keep.** C4 covers this server. Anthropic processes the questions, and Cloudflare carries the traffic and counts visits to the page, without cookies, under their own terms.
 
 ## O — Only if asked: technical detail
 
