@@ -11,3 +11,5 @@ Messages: Serban sees a visitor's words only if the visitor opens the message fo
 How it works: the model writes an answer, reads it once more against the pages, and a script checks it before it is shown. It can still be wrong. It cannot book meetings, give prices or agree to anything for Serban.
 
 It has a small monthly budget. When that is used up the chat stops and the message form stays.
+
+For a visitor with a problem of their own: next to this chat there is another AI assistant, "Let's play with your problem", at https://serbantica.github.io/bring-your-problem/. It asks up to five questions, says whether the problem is worth solving now and whether it needs AI at all, and can then write a draft a demo can be built from. It is made mostly for people whose existing software has to be improved. It builds nothing itself and can be wrong. A draft is saved only if the visitor presses Save.
