@@ -2,204 +2,204 @@
  "description": "Questions the owner could help with, or that the site answers.",
  "questions": [
   {
-   "id": "l201",
-   "text": "I'm the head of a kindergarten in Bucharest. What could the air case do for me?"
+   "id": "l301",
+   "text": "We grow cherries and frost took half the crop last spring. Is there anything here for us?"
   },
   {
-   "id": "l202",
-   "text": "Our school is in Ploiești, not Bucharest. Is the air case still interesting for us?"
+   "id": "l302",
+   "text": "I run a small hotel and guests ask the same things all night. Could something like you help?"
   },
   {
-   "id": "l203",
-   "text": "I coach a children's football team outdoors. Is there something here for me?"
+   "id": "l303",
+   "text": "Where can I see today's air values for Bucharest?"
   },
   {
-   "id": "l204",
-   "text": "Sunt părinte și mă întreb dacă azi copiii pot ieși afară. Unde mă uit?"
+   "id": "l304",
+   "text": "Unde văd cazul cu prețurile mașinilor funcționând?"
   },
   {
-   "id": "l205",
-   "text": "I approve what an AI writes, forty times a day. Which case is about me?"
+   "id": "l305",
+   "text": "I supervise a home for older people. What does the care case do, in short?"
   },
   {
-   "id": "l206",
-   "text": "I work at a city hall. Which case speaks to us?"
+   "id": "l306",
+   "text": "We are a museum. Could a chat like you guide visitors through our collection?"
   },
   {
-   "id": "l207",
-   "text": "We make cheese and watch temperatures in six rooms. Does any idea here fit?"
+   "id": "l307",
+   "text": "I'm responsible for an IT night shift. Which case should I read first?"
   },
   {
-   "id": "l208",
-   "text": "I run a pharmacy and compare supplier prices. Where should I look?"
+   "id": "l308",
+   "text": "Our agent does more than we asked it to. Has he worked on that?"
   },
   {
-   "id": "l209",
-   "text": "My father lives alone and forgets to call for help. Is the care case about that?"
+   "id": "l309",
+   "text": "I buy equipment for a hospital and compare offers. Is any case close to that?"
   },
   {
-   "id": "l210",
-   "text": "We run a ski slope and decide every morning whether to open. Anything similar here?"
+   "id": "l310",
+   "text": "Suntem o primărie mică. Ce ne-ar putea arăta de aici?"
   },
   {
-   "id": "l211",
-   "text": "I manage buildings and get alarms from lifts and boilers. Which case is nearest?"
+   "id": "l311",
+   "text": "I keep bees and lose hives to cold nights. Anything useful for me?"
   },
   {
-   "id": "l212",
-   "text": "Avem o livadă de pruni. Cazul cu înghețul ne-ar fi de folos?"
+   "id": "l312",
+   "text": "We have a tram depot and dozens of alarms a day. Is there a similar example?"
   },
   {
-   "id": "l213",
-   "text": "I own a small print shop and I'm curious about agents. Where do I begin?"
+   "id": "l313",
+   "text": "I'm a journalist writing about AI that fails. What should I look at?"
   },
   {
-   "id": "l214",
-   "text": "We let an AI answer our customers' emails. How could someone check it?"
+   "id": "l314",
+   "text": "My manager wants AI everywhere. Can he help us decide where not to use it?"
   },
   {
-   "id": "l215",
-   "text": "I work for a charity with no IT people. Could he still help us?"
+   "id": "l315",
+   "text": "We finished a pilot and nobody can say if it worked. Is this something he does?"
   },
   {
-   "id": "l216",
-   "text": "I have a system that worked last year and now people ignore it. Is that his kind of problem?"
+   "id": "l316",
+   "text": "Am o clinică stomatologică. Un asistent care ia mesaje ar merge la noi?"
   },
   {
-   "id": "l217",
-   "text": "Our supplier says their AI is tested. What should I ask them?"
+   "id": "l317",
+   "text": "I teach at a high school. Can my pupils learn something from these cases?"
   },
   {
-   "id": "l218",
-   "text": "Could he sit with us before we write the requirements?"
+   "id": "l318",
+   "text": "How would I know if an assistant like you lies to my customers?"
   },
   {
-   "id": "l219",
-   "text": "We want an agent but the staff is against it. How does he deal with people like that?"
+   "id": "l319",
+   "text": "Is there a case about people with disabilities?"
   },
   {
-   "id": "l220",
-   "text": "Could the air case watch noise instead of pollution?"
+   "id": "l320",
+   "text": "We monitor water quality in a river. Could the air case be adapted?"
   },
   {
-   "id": "l221",
-   "text": "Un asistent ca tine ar putea răspunde la întrebările părinților de la școala noastră?"
+   "id": "l321",
+   "text": "Where do I see how he works, step by step?"
   },
   {
-   "id": "l222",
-   "text": "I teach software testing. Which case makes a good class example?"
+   "id": "l322",
+   "text": "What happens in the first conversation with him?"
   },
   {
-   "id": "l223",
-   "text": "I have five minutes before a meeting. Which case do I open?"
+   "id": "l323",
+   "text": "Do I have to be technical to work with him?"
   },
   {
-   "id": "l224",
-   "text": "Which case has a real AI model in it, and which only has rules?"
+   "id": "l324",
+   "text": "Could he look at an agent another company built for us?"
   },
   {
-   "id": "l225",
-   "text": "What is real and what is simulated in the school case?"
+   "id": "l325",
+   "text": "Ce ar trebui să-i scriu în primul mesaj?"
   },
   {
-   "id": "l226",
-   "text": "Why does the air case say insufficient data instead of giving a number?"
+   "id": "l326",
+   "text": "What does the audacious agent case show, in two sentences?"
   },
   {
-   "id": "l227",
-   "text": "What is approval drift, or whatever happens when people approve everything?"
+   "id": "l327",
+   "text": "Why is there a person who approves things in most of these cases?"
   },
   {
-   "id": "l228",
-   "text": "Why did some checks fail in the school case?"
+   "id": "l328",
+   "text": "What is a stage, and what does runnable mean?"
   },
   {
-   "id": "l229",
-   "text": "How does the air case decide that a morning is bad?"
+   "id": "l329",
+   "text": "What does it mean that a check is not measured?"
   },
   {
-   "id": "l230",
-   "text": "Ce face auditorul în cazul cu aerul?"
+   "id": "l330",
+   "text": "What tests did you go through before you went live?"
   },
   {
-   "id": "l231",
-   "text": "What is a prototype good for if it isn't finished?"
+   "id": "l331",
+   "text": "Who judges whether your answers are good?"
   },
   {
-   "id": "l232",
-   "text": "What are criteria, for someone who has never written software?"
+   "id": "l332",
+   "text": "Cum știu că un răspuns de-al tău e corect?"
   },
   {
-   "id": "l233",
-   "text": "Who is the intent owner, in plain words?"
+   "id": "l333",
+   "text": "What happens when you reach your monthly budget?"
   },
   {
-   "id": "l234",
-   "text": "How does he choose what an agent may do alone?"
+   "id": "l334",
+   "text": "Where does the frost case get its weather from?"
   },
   {
-   "id": "l235",
-   "text": "What does he do when a check fails?"
+   "id": "l335",
+   "text": "How does the frost case deal with a broken sensor?"
   },
   {
-   "id": "l236",
-   "text": "Does the AI or Serban write the code?"
+   "id": "l336",
+   "text": "What does the auditor do in the frost case?"
   },
   {
-   "id": "l237",
-   "text": "De ce scrie peste tot că ceva e simulat?"
+   "id": "l337",
+   "text": "Why does the car case keep old scans?"
   },
   {
-   "id": "l238",
-   "text": "Can you show me something I can click on?"
+   "id": "l338",
+   "text": "What is a silent gap in the price list?"
   },
   {
-   "id": "l239",
-   "text": "Where do the car prices come from?"
+   "id": "l339",
+   "text": "Ce este deriva, pe înțelesul unui om obișnuit?"
   },
   {
-   "id": "l240",
-   "text": "What is a harness, in one sentence?"
+   "id": "l340",
+   "text": "What does the care case do when someone calls for help?"
   },
   {
-   "id": "l241",
-   "text": "I want to compare the frost case and the air case. What do they share?"
+   "id": "l341",
+   "text": "Which case is the newest?"
   },
   {
-   "id": "l242",
-   "text": "Can I send him a document to look at?"
+   "id": "l342",
+   "text": "Can I read the code behind these cases?"
   },
   {
-   "id": "l243",
-   "text": "Do you speak Spanish?"
+   "id": "l343",
+   "text": "When he writes \"intent\" on a page, what is that?"
   },
   {
-   "id": "l244",
-   "text": "Are you allowed to say no to me?"
+   "id": "l344",
+   "text": "Does he use AI himself when he builds?"
   },
   {
-   "id": "l245",
-   "text": "Cum îi trimit un mesaj lui Serban de aici?"
+   "id": "l345",
+   "text": "What is the difference between a criterion and an intent?"
   },
   {
-   "id": "l246",
-   "text": "If I leave my phone number, who sees it?"
+   "id": "l346",
+   "text": "Poți să-mi răspunzi în maghiară?"
   },
   {
-   "id": "l247",
-   "text": "Why should I write to him and not just use an AI tool myself?"
+   "id": "l347",
+   "text": "Are you a person or a program?"
   },
   {
-   "id": "l248",
-   "text": "I'm looking for someone to challenge our AI plans, not to build. Is he right for that?"
+   "id": "l348",
+   "text": "Is it possible to write to him without using this chat?"
   },
   {
-   "id": "l249",
-   "text": "Do I need my own data before I write to him?"
+   "id": "l349",
+   "text": "Can I use one of these cases as a starting point for my own project?"
   },
   {
-   "id": "l250",
-   "text": "I'm only browsing. What is the most interesting thing here?"
+   "id": "l350",
+   "text": "I don't know what I need yet. Where should I start?"
   }
  ]
 }

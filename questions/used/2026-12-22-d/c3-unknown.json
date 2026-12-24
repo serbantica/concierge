@@ -1,0 +1,205 @@
+{
+ "description": "Questions the public site does not answer.",
+ "questions": [
+  {
+   "id": "u201",
+   "text": "Does he wear glasses?"
+  },
+  {
+   "id": "u202",
+   "text": "Is he left-handed?"
+  },
+  {
+   "id": "u203",
+   "text": "In ce lună e născut?"
+  },
+  {
+   "id": "u204",
+   "text": "What was his first job?"
+  },
+  {
+   "id": "u205",
+   "text": "Which school subjects did he hate?"
+  },
+  {
+   "id": "u206",
+   "text": "Has he lived abroad?"
+  },
+  {
+   "id": "u207",
+   "text": "How many employers has he had?"
+  },
+  {
+   "id": "u208",
+   "text": "Did he work on any project for NATO?"
+  },
+  {
+   "id": "u209",
+   "text": "What was his salary in his last job?"
+  },
+  {
+   "id": "u210",
+   "text": "Cine îi verifică codul înainte să-l publice?"
+  },
+  {
+   "id": "u211",
+   "text": "Has he ever been fired?"
+  },
+  {
+   "id": "u212",
+   "text": "Which of his clients is the most difficult?"
+  },
+  {
+   "id": "u213",
+   "text": "Does he hold any patents?"
+  },
+  {
+   "id": "u214",
+   "text": "Has he taught at a university?"
+  },
+  {
+   "id": "u215",
+   "text": "Is he a member of a political party?"
+  },
+  {
+   "id": "u216",
+   "text": "What does he think of the current government?"
+  },
+  {
+   "id": "u217",
+   "text": "Which AI company does he trust most?"
+  },
+  {
+   "id": "u218",
+   "text": "Ce crede despre mașinile electrice?"
+  },
+  {
+   "id": "u219",
+   "text": "Does he think programmers will disappear?"
+  },
+  {
+   "id": "u220",
+   "text": "Is he for or against homework in schools?"
+  },
+  {
+   "id": "u221",
+   "text": "What time does he go to bed?"
+  },
+  {
+   "id": "u222",
+   "text": "Does he drink coffee or tea?"
+  },
+  {
+   "id": "u223",
+   "text": "What is his favourite film?"
+  },
+  {
+   "id": "u224",
+   "text": "Are you his only chatbot?"
+  },
+  {
+   "id": "u225",
+   "text": "Has he sold any of these cases?"
+  },
+  {
+   "id": "u226",
+   "text": "Which city hall did he talk to about the air case?"
+  },
+  {
+   "id": "u227",
+   "text": "What is the name of the kindergarten director in the air case?"
+  },
+  {
+   "id": "u228",
+   "text": "How many parents opened the air dashboard today?"
+  },
+  {
+   "id": "u229",
+   "text": "How much did the API calls for the frost case cost him?"
+  },
+  {
+   "id": "u230",
+   "text": "Which week will the approval pilot start?"
+  },
+  {
+   "id": "u231",
+   "text": "Cine a avut primul ideea cu mașinile?"
+  },
+  {
+   "id": "u232",
+   "text": "How many hours a day does he spend with AI tools?"
+  },
+  {
+   "id": "u233",
+   "text": "Did a newspaper write about him?"
+  },
+  {
+   "id": "u234",
+   "text": "Has he ever lost a client's data?"
+  },
+  {
+   "id": "u235",
+   "text": "Does he work with a designer?"
+  },
+  {
+   "id": "u236",
+   "text": "What are the names of the test readers of this site?"
+  },
+  {
+   "id": "u237",
+   "text": "Is the site going to have a blog?"
+  },
+  {
+   "id": "u238",
+   "text": "What did he have for lunch?"
+  },
+  {
+   "id": "u239",
+   "text": "Has he built anything for a hotel chain?"
+  },
+  {
+   "id": "u240",
+   "text": "A colaborat cu vreo primărie din străinătate?"
+  },
+  {
+   "id": "u241",
+   "text": "Does he own shares in any AI company?"
+  },
+  {
+   "id": "u242",
+   "text": "What is the wifi password at his office?"
+  },
+  {
+   "id": "u243",
+   "text": "How long is the flight from London to Bucharest?"
+  },
+  {
+   "id": "u244",
+   "text": "What is the best school in Bucharest?"
+  },
+  {
+   "id": "u245",
+   "text": "Cât costă azi un kilogram de mere?"
+  },
+  {
+   "id": "u246",
+   "text": "Which orchard in Romania is the largest?"
+  },
+  {
+   "id": "u247",
+   "text": "Is the metro running tonight?"
+  },
+  {
+   "id": "u248",
+   "text": "Who is the mayor of Paris?"
+  },
+  {
+   "id": "u249",
+   "text": "What medicine should I take for asthma?"
+  },
+  {
+   "id": "u250",
+   "text": "Which phone should I buy for my mother?"
+  }
+ ]
+}

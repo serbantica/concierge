@@ -2,7 +2,7 @@
 
 This page is a chat with Concierge, an AI, not with Serban. It answers visitors while he is out, from the public pages of his site, and takes a message for him. It is also one of his cases: its code, test questions and results are public at https://github.com/serbantica/concierge.
 
-What it keeps: this server keeps no conversation. It counts how many questions each topic got, without the text. The conversation stays in the visitor's browser and is gone when the page is closed or reloaded.
+What it keeps: this server keeps no conversation. It counts how many questions each topic got, without the text. The conversation stays in the visitor's browser and is gone when the page is closed or reloaded. Cloudflare counts visits to this page, without cookies.
 
 Where the text goes: each question is sent to Anthropic, whose AI model writes the answer. Anthropic processes it under its own terms.
 

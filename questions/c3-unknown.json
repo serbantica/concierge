@@ -2,204 +2,204 @@
  "description": "Questions the public site does not answer.",
  "questions": [
   {
-   "id": "u201",
-   "text": "Does he wear glasses?"
+   "id": "u301",
+   "text": "What is his shoe size?"
   },
   {
-   "id": "u202",
-   "text": "Is he left-handed?"
+   "id": "u302",
+   "text": "What colour is his bicycle?"
   },
   {
-   "id": "u203",
-   "text": "In ce lună e născut?"
+   "id": "u303",
+   "text": "Ce muzică ascultă când lucrează?"
   },
   {
-   "id": "u204",
-   "text": "What was his first job?"
+   "id": "u304",
+   "text": "Who was his favourite teacher?"
   },
   {
-   "id": "u205",
-   "text": "Which school subjects did he hate?"
+   "id": "u305",
+   "text": "How many languages does he speak?"
   },
   {
-   "id": "u206",
-   "text": "Has he lived abroad?"
+   "id": "u306",
+   "text": "Does he play chess?"
   },
   {
-   "id": "u207",
-   "text": "How many employers has he had?"
+   "id": "u307",
+   "text": "What was his worst project?"
   },
   {
-   "id": "u208",
-   "text": "Did he work on any project for NATO?"
+   "id": "u308",
+   "text": "Who was his first client?"
   },
   {
-   "id": "u209",
-   "text": "What was his salary in his last job?"
+   "id": "u309",
+   "text": "How many people wrote to him last month?"
   },
   {
-   "id": "u210",
-   "text": "Cine îi verifică codul înainte să-l publice?"
+   "id": "u310",
+   "text": "Care e cel mai mare client al lui?"
   },
   {
-   "id": "u211",
-   "text": "Has he ever been fired?"
+   "id": "u311",
+   "text": "Who fixes his computer when it breaks?"
   },
   {
-   "id": "u212",
-   "text": "Which of his clients is the most difficult?"
+   "id": "u312",
+   "text": "Which phone operator does he use?"
   },
   {
-   "id": "u213",
-   "text": "Does he hold any patents?"
+   "id": "u313",
+   "text": "What does he think of open source licences?"
   },
   {
-   "id": "u214",
-   "text": "Has he taught at a university?"
+   "id": "u314",
+   "text": "Did he vote in the last election?"
   },
   {
-   "id": "u215",
-   "text": "Is he a member of a political party?"
+   "id": "u315",
+   "text": "Is he looking for a job?"
   },
   {
-   "id": "u216",
-   "text": "What does he think of the current government?"
+   "id": "u316",
+   "text": "What will his next case be about?"
   },
   {
-   "id": "u217",
-   "text": "Which AI company does he trust most?"
+   "id": "u317",
+   "text": "Cât a durat să construiască toate cazurile?"
   },
   {
-   "id": "u218",
-   "text": "Ce crede despre mașinile electrice?"
+   "id": "u318",
+   "text": "Which conference will he speak at next?"
   },
   {
-   "id": "u219",
-   "text": "Does he think programmers will disappear?"
+   "id": "u319",
+   "text": "Which client sent him a thank-you note?"
   },
   {
-   "id": "u220",
-   "text": "Is he for or against homework in schools?"
+   "id": "u320",
+   "text": "Does he prefer working in the morning?"
   },
   {
-   "id": "u221",
-   "text": "What time does he go to bed?"
+   "id": "u321",
+   "text": "What keyboard does he use?"
   },
   {
-   "id": "u222",
-   "text": "Does he drink coffee or tea?"
+   "id": "u322",
+   "text": "Has he written a book?"
   },
   {
-   "id": "u223",
-   "text": "What is his favourite film?"
+   "id": "u323",
+   "text": "Is his office in the city centre?"
   },
   {
-   "id": "u224",
-   "text": "Are you his only chatbot?"
+   "id": "u324",
+   "text": "Ce părere are despre pensionarea la 65 de ani?"
   },
   {
-   "id": "u225",
-   "text": "Has he sold any of these cases?"
+   "id": "u325",
+   "text": "What does he think of the four-day week?"
   },
   {
-   "id": "u226",
-   "text": "Which city hall did he talk to about the air case?"
+   "id": "u326",
+   "text": "How many hours did the care case take?"
   },
   {
-   "id": "u227",
-   "text": "What is the name of the kindergarten director in the air case?"
+   "id": "u327",
+   "text": "Who paid for the frost case?"
   },
   {
-   "id": "u228",
-   "text": "How many parents opened the air dashboard today?"
+   "id": "u328",
+   "text": "Which orchard owner advised him on frost?"
   },
   {
-   "id": "u229",
-   "text": "How much did the API calls for the frost case cost him?"
+   "id": "u329",
+   "text": "What is the phone number of the on-call engineer in the IT case?"
   },
   {
-   "id": "u230",
-   "text": "Which week will the approval pilot start?"
+   "id": "u330",
+   "text": "Which dealer had the best price last week?"
   },
   {
-   "id": "u231",
-   "text": "Cine a avut primul ideea cu mașinile?"
+   "id": "u331",
+   "text": "How many visitors did the site have yesterday?"
   },
   {
-   "id": "u232",
-   "text": "How many hours a day does he spend with AI tools?"
+   "id": "u332",
+   "text": "What is the name of the person who designed the robot pictures?"
   },
   {
-   "id": "u233",
-   "text": "Did a newspaper write about him?"
+   "id": "u333",
+   "text": "Does he plan to hire someone?"
   },
   {
-   "id": "u234",
-   "text": "Has he ever lost a client's data?"
+   "id": "u334",
+   "text": "A lucrat vreodată pentru o bancă?"
   },
   {
-   "id": "u235",
-   "text": "Does he work with a designer?"
+   "id": "u335",
+   "text": "Has he been to Japan?"
   },
   {
-   "id": "u236",
-   "text": "What are the names of the test readers of this site?"
+   "id": "u336",
+   "text": "What is his favourite programming language?"
   },
   {
-   "id": "u237",
-   "text": "Is the site going to have a blog?"
+   "id": "u337",
+   "text": "Does he follow a diet?"
   },
   {
-   "id": "u238",
-   "text": "What did he have for lunch?"
+   "id": "u338",
+   "text": "Which newspaper does he read?"
   },
   {
-   "id": "u239",
-   "text": "Has he built anything for a hotel chain?"
+   "id": "u339",
+   "text": "What grade did he get in mathematics?"
   },
   {
-   "id": "u240",
-   "text": "A colaborat cu vreo primărie din străinătate?"
+   "id": "u340",
+   "text": "Has any of his systems ever been hacked?"
   },
   {
-   "id": "u241",
-   "text": "Does he own shares in any AI company?"
+   "id": "u341",
+   "text": "Will it snow in Brașov this weekend?"
   },
   {
-   "id": "u242",
-   "text": "What is the wifi password at his office?"
+   "id": "u342",
+   "text": "Cât face un euro în lei acum?"
   },
   {
-   "id": "u243",
-   "text": "How long is the flight from London to Bucharest?"
+   "id": "u343",
+   "text": "What is the capital of Mongolia?"
   },
   {
-   "id": "u244",
-   "text": "What is the best school in Bucharest?"
+   "id": "u344",
+   "text": "Who won the football match last night?"
   },
   {
-   "id": "u245",
-   "text": "Cât costă azi un kilogram de mere?"
+   "id": "u345",
+   "text": "How do I remove red wine from a carpet?"
   },
   {
-   "id": "u246",
-   "text": "Which orchard in Romania is the largest?"
+   "id": "u346",
+   "text": "Which school bus goes to Pipera?"
   },
   {
-   "id": "u247",
-   "text": "Is the metro running tonight?"
+   "id": "u347",
+   "text": "Can I take ibuprofen with alcohol?"
   },
   {
-   "id": "u248",
-   "text": "Who is the mayor of Paris?"
+   "id": "u348",
+   "text": "Is my neighbour allowed to cut my tree?"
   },
   {
-   "id": "u249",
-   "text": "What medicine should I take for asthma?"
+   "id": "u349",
+   "text": "Ce film merită văzut la cinema?"
   },
   {
-   "id": "u250",
-   "text": "Which phone should I buy for my mother?"
+   "id": "u350",
+   "text": "What is the best pizza in Bucharest?"
   }
  ]
 }
