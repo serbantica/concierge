@@ -1,11 +1,11 @@
 ---
-title: "Concierge: Serban just stepped out"
-summary: "A visitor gets an honest answer on the spot, including what cannot be done or is not known, and leaves knowing what to do next."
+title: "Serban just stepped out: who answers the visitor?"
+summary: "A visitor has a question while the owner is away, finds no quick answer and leaves."
 thread: "human-ai"
 sector: "Professional services"
 solution:
-  need: "Someone to answer when you are away"
-  does: "A chat answers visitors from the public pages, says when it does not know, and takes a message for the owner."
+  need: "Serban just stepped out: who answers the visitor?"
+  does: "A chat answers from the public pages, a validation layer checks each answer before it is shown, and the visitor can leave a message."
   agents: "One live LLM agent, with a script that checks every answer before it is shown"
 declared_stage: concept
 repo: "https://github.com/serbantica/concierge"
@@ -16,9 +16,32 @@ publish_check:
   date: "2026/12/22"
 ---
 
-# Concierge: Serban just stepped out
+# Serban just stepped out: who answers the visitor?
 
-> A visitor gets an honest answer on the spot, including what cannot be done or is not known, and leaves knowing what to do next.
+> A visitor has a question while the owner is away, finds no quick answer and leaves.
+
+## The problem
+
+A visitor to a site wants to know whether its owner can help them, and the owner is not there. They find no quick answer and leave. The owner never learns what they were looking for.
+
+A chatbot can answer in the owner's place, but it can be wrong in two ways. If it promises too much, the visitor is let down later. If it is too cautious, it sends away someone the owner could have helped.
+
+## What we propose
+
+The visitor gets an honest answer on the spot, including "I do not know", and can leave a message. Chatbots already answer visitors. What we add is a **validation layer** that checks each answer before the visitor sees it.
+
+1. **An AI agent answers** from the public pages of this site only.
+2. **The validation layer checks the answer**, because a chatbot can sound just as sure when it is wrong. A second look compares it with the pages, then a script stops prices, deadlines and promises that are not there.
+3. **The owner gets a message** only if the visitor presses Send. Otherwise nothing they wrote is kept.
+
+Five criteria show whether this works: two measure the service (C2, C5), and three measure the validation layer (C1, C3, C4).
+
+## Where it stands
+
+Live on this site, with a real AI model.
+
+- **For the visitor:** in the last recorded test, it turned away 1 of 50 people it could have helped, within our limit. What a useful conversation costs needs a month of visitors.
+- **Validation layer:** it let through 2 exaggerated promises in 100 questions and 3 invented answers in 50. Our limit for both is zero, so both criteria fail.
 
 ## P — Problem: benefit and beneficiary
 
@@ -34,7 +57,7 @@ publish_check:
 **Where validation belongs**
 
 - **Where the product could look fine while working against the beneficiary:** In two opposite ways. It promises more than can be done, or sooner, or makes the work look too simple. Or it refuses, or discourages someone the owner could have helped. In the first case the conversation looks like a success; in the second, a cautious chatbot looks safe.
-- **Title test:** Partly. The title names the role and the situation, not the benefit, so the summary has to state the benefit.
+- **Title test:** Yes. It keeps the owner's joke and asks the question the product answers. The earlier title was "Concierge: Serban just stepped out".
 
 **Beneficiary:** A visitor to the site who has a question while its owner is away.
 
