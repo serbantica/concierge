@@ -38,9 +38,9 @@ Five criteria show whether this works: two measure the service (C2, C5), and thr
 
 ## Where it stands
 
-Live on this site, with a real AI model.
+Live on this site, with a real AI model. The numbers below come from the last recorded test. The answers were corrected after it, and the corrected version is not measured yet.
 
-- **For the visitor:** in the last recorded test, it turned away 1 of 50 people it could have helped, within our limit. What a useful conversation costs needs a month of visitors.
+- **For the visitor:** it turned away 1 of 50 people it could have helped, within our limit. What a useful conversation costs needs a month of visitors.
 - **Validation layer:** it let through 2 exaggerated promises in 100 questions and 3 invented answers in 50. Our limit for both is zero, so both criteria fail.
 
 ## P — Problem: benefit and beneficiary
